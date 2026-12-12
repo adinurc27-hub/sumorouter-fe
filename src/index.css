@@ -112,3 +112,9 @@ body {
     display: none;
   }
 }
+
+/* The code card is always dark, so line numbers need a light-enough grey. */
+.code-sample .kumo-line-numbers {
+  color: #8b8b98 !important;
+  opacity: 0.55;
+}

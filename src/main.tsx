@@ -1,4 +1,5 @@
 import { LinkProvider, Toasty, TooltipProvider } from '@cloudflare/kumo'
+import { ShikiProvider } from '@cloudflare/kumo/code'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -26,7 +27,12 @@ createRoot(document.getElementById('root')!).render(
             <Toasty>
               <I18nProvider>
                 <AuthProvider>
-                  <App />
+                  <ShikiProvider
+                    engine="javascript"
+                    languages={['tsx', 'typescript', 'javascript', 'bash', 'python', 'json', 'yaml', 'toml', 'hcl']}
+                  >
+                    <App />
+                  </ShikiProvider>
                 </AuthProvider>
               </I18nProvider>
             </Toasty>
