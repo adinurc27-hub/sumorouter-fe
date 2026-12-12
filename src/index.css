@@ -65,3 +65,50 @@ body {
 .md table { @apply w-full border-collapse text-left text-xs; }
 .md th, .md td { @apply border border-kumo-hairline px-2 py-1; }
 .md th { @apply bg-kumo-tint font-semibold; }
+
+/* Tables in the console use the landing page's header and row rhythm. */
+.landing-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.landing-table thead {
+  background: var(--color-kumo-elevated);
+}
+.landing-table thead th {
+  padding: 0.7rem 1rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-color-kumo-subtle);
+  text-align: left;
+}
+.landing-table tbody td {
+  padding: 0.75rem 1rem;
+}
+.landing-table tbody tr {
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+.landing-table tbody tr:first-child {
+  border-top: 0;
+}
+.landing-table tbody tr:hover {
+  background: color-mix(in oklab, var(--color-kumo-tint) 65%, transparent);
+}
+
+/* Table columns that only fit on wide screens (the dashboard sidebar takes width). */
+.hide-below-xl {
+  display: none;
+}
+.show-below-xl {
+  display: block;
+}
+@media (min-width: 1280px) {
+  .hide-below-xl {
+    display: table-cell;
+  }
+  .show-below-xl {
+    display: none;
+  }
+}

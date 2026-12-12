@@ -1,4 +1,4 @@
-import { Badge, Banner, Button, Checkbox, ClipboardText, Dialog, Empty, Input, LayerCard, Meter, Pagination, Select, Switch, Table, Text, Tooltip } from '@cloudflare/kumo'
+import { Badge, Banner, Button, Checkbox, ClipboardText, Dialog, Empty, Input, LayerCard, Pagination, Select, Switch, Table, Text, Tooltip } from '@cloudflare/kumo'
 import { ArrowsClockwiseIcon, CaretDownIcon, CheckCircleIcon, KeyIcon, MagnifyingGlassIcon, PencilSimpleIcon, PlusIcon, ShieldCheckIcon, TrashIcon } from '@phosphor-icons/react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryKey } from '@tanstack/react-query'
 import { useState, type FormEvent, type ReactElement } from 'react'
@@ -390,14 +390,17 @@ function LimitCell({ k }: { k: ApiKey }) {
       </div>
     )
   }
+  const pct = Math.min(100, Math.round((k.usage_nano / Math.max(k.credit_limit_nano, 1)) * 100))
   return (
-    <Meter
-      label={formatUsd(k.usage_nano)}
-      customValue={t('keys.of', { amount: formatUsd(k.credit_limit_nano) })}
-      value={k.usage_nano}
-      max={Math.max(k.credit_limit_nano, 1)}
-      showValue
-    />
+    <div className="w-40">
+      <div className="flex items-baseline gap-1.5">
+        <span className="font-mono text-sm font-medium text-kumo-strong">{formatUsd(k.usage_nano)}</span>
+        <span className="text-xs text-kumo-subtle">{t('keys.of', { amount: formatUsd(k.credit_limit_nano) })}</span>
+      </div>
+      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-kumo-tint" title={`${pct}%`}>
+        <div className={`h-full rounded-full ${pct >= 90 ? 'bg-kumo-danger' : 'bg-brand'}`} style={{ width: `${pct}%` }} />
+      </div>
+    </div>
   )
 }
 
@@ -419,7 +422,7 @@ function KeyActions({ k, onRevoke, compact }: { k: ApiKey; onRevoke: () => void;
   const { t } = useI18n()
   return (
     <div className="flex justify-end gap-1">
-      <KeyDialog apiKey={k} trigger={<Button size="sm" variant="secondary" icon={<PencilSimpleIcon />}>{t('common.edit')}</Button>} />
+      <KeyDialog apiKey={k} trigger={<Button size="sm" variant="secondary" icon={<PencilSimpleIcon />} aria-label={t('common.edit')} title={t('common.edit')}>{compact ? undefined : t('common.edit')}</Button>} />
       <RegenerateButton k={k} compact={compact} />
       <ConfirmButton
         icon={<TrashIcon />}
@@ -508,7 +511,7 @@ export default function Keys() {
       ) : (
         <>
           {/* Mobile: one dense row per key in a single list. */}
-          <LayerCard className="md:hidden">
+          <LayerCard className="overflow-hidden rounded-2xl border border-kumo-line shadow-[0_1px_2px_rgba(0,0,0,0.04)] md:hidden">
             <LayerCard.Primary className="divide-y divide-kumo-hairline p-0">
               {keys.map((k) => (
                 <CompactKeyRow key={k.id} k={k} onRevoke={() => revoke.mutate(k.id)} />
@@ -523,7 +526,7 @@ export default function Keys() {
                 <Table.Row>
                   <Table.Head>{t('col.name')}</Table.Head>
                   <Table.Head>{t('keys.limitCol')}</Table.Head>
-                  <Table.Head>{t('keys.modelsCol')}</Table.Head>
+                  <Table.Head className="hide-below-xl">{t('keys.modelsCol')}</Table.Head>
                   <Table.Head>{t('col.lastUsed')}</Table.Head>
                   <Table.Head />
                 </Table.Row>
@@ -535,13 +538,14 @@ export default function Keys() {
                       <Text bold>{k.name}</Text>
                       <Text variant="mono-secondary">{k.key_prefix}</Text>
                       <KeyBadges k={k} />
+                      <div className="show-below-xl mt-1"><ModelsCell k={k} /></div>
                     </Table.Cell>
-                    <Table.Cell className="min-w-48"><LimitCell k={k} /></Table.Cell>
-                    <Table.Cell><ModelsCell k={k} /></Table.Cell>
+                    <Table.Cell className="min-w-40"><LimitCell k={k} /></Table.Cell>
+                    <Table.Cell className="hide-below-xl"><ModelsCell k={k} /></Table.Cell>
                     <Table.Cell>
                       <Text variant="secondary" size="sm">{k.last_used_at ? formatDate(k.last_used_at) : t('keys.never')}</Text>
                     </Table.Cell>
-                    <Table.Cell><KeyActions k={k} onRevoke={() => revoke.mutate(k.id)} /></Table.Cell>
+                    <Table.Cell><KeyActions k={k} compact onRevoke={() => revoke.mutate(k.id)} /></Table.Cell>
                   </Table.Row>
                 ))}
               </Table.Body>

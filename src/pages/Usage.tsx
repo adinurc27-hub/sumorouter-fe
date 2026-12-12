@@ -111,7 +111,7 @@ function RequestLogs({ query, rate }: { query: string; rate?: number }) {
   const th = 'px-3 py-2 text-left text-[11px] font-medium uppercase tracking-wide text-kumo-subtle'
 
   return (
-    <LayerCard className="min-w-0">
+    <LayerCard className="min-w-0 rounded-2xl">
       <LayerCard.Secondary className="flex items-center justify-between">
         <span className="font-medium">{t('usage.logs')}</span>
         {data && <Text variant="secondary" size="xs">{t('usage.logsCount', { n: formatNumber(data.total) })}</Text>}
@@ -241,7 +241,7 @@ function UsageChart({ summary }: { summary: UsageSummary }) {
   const valueFormat = (v: number) => (metric === 'cost' ? formatChartMoney(v) : formatCompact(v))
 
   return (
-    <LayerCard className="min-w-0">
+    <LayerCard className="min-w-0 rounded-2xl">
       <LayerCard.Secondary className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-medium">{t('usage.chartTitle')}</span>
         <Tabs
