@@ -26,15 +26,28 @@ Requirements: Node.js 22+ and a running SumoRouter backend.
 
 ```bash
 npm install
-API_URL=http://localhost:8080 npm run dev
+cp .env.example .env   # then set BACKEND_URL
+npm run dev
 ```
-
-`vite dev` proxies `/api` and `/v1` to `API_URL` (default `http://localhost:8080`).
 
 ```bash
-npm run build   # type-check + production build into dist/
+npm run build   # type-check + production build into dist/ + host config
 npm run lint    # oxlint
 ```
+
+## Configuration
+
+One variable, read from the shell, a local `.env`, or the hosting platform's
+environment settings (a `.env` file is never deployed):
+
+| Variable | Example | Used by |
+| --- | --- | --- |
+| `BACKEND_URL` | `https://api.example.com` | `npm run dev` proxies `/api` and `/v1` to it; `npm run build` writes it into the host's proxy rules (Netlify, Vercel); Cloudflare Pages Functions read it at runtime |
+
+No trailing slash. `API_URL`, the old name, still works for `npm run dev`.
+
+On the **backend**, set `PUBLIC_URL` and `CORS_ORIGIN` to the dashboard's URL
+(see [Deploying](#deploying)).
 
 ## Deploying
 

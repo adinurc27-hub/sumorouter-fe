@@ -25,3 +25,8 @@ dist-ssr
 
 # Vercel Build Output (written by scripts/hosting.mjs)
 .vercel
+
+# Local environment (see .env.example)
+.env
+.env.*
+!.env.example

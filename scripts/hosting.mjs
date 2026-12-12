@@ -14,6 +14,8 @@
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 
 const DIST = 'dist'
+// A local .env fills in what the shell or the platform did not set.
+if (existsSync('.env')) process.loadEnvFile('.env')
 const env = process.env
 const platform = env.NETLIFY === 'true' ? 'netlify' : env.VERCEL ? 'vercel' : env.CF_PAGES ? 'cloudflare' : 'static'
 
