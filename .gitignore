@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Vercel Build Output (written by scripts/hosting.mjs)
+.vercel

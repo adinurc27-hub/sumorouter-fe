@@ -38,6 +38,42 @@ npm run lint    # oxlint
 
 ## Deploying
 
+The dashboard talks to the backend on its own origin (`/api` for the dashboard,
+`/v1` for the AI API). Whatever host you use must therefore **proxy `/api/*` and
+`/v1/*` to the backend** and serve `index.html` for every other path. The configs
+below do both; you only set `BACKEND_URL`.
+
+On the **backend**, set `PUBLIC_URL` and `CORS_ORIGIN` to the dashboard's URL
+(e.g. `https://app.example.com`): Google sign-in returns to `PUBLIC_URL`, and the
+code samples in the dashboard use it as the API base URL.
+
+### Netlify
+
+Import the repo; `netlify.toml` already sets the build. Add an environment
+variable `BACKEND_URL=https://api.example.com` and deploy. The build writes
+`dist/_redirects` with the proxy and the SPA fallback.
+
+### Vercel
+
+Import the repo with the **Other** framework preset (`vercel.json` sets it) and add
+`BACKEND_URL`. The build writes `.vercel/output` (Build Output API) with the proxy
+routes and the SPA fallback.
+
+### Cloudflare Pages
+
+Build command `npm run build`, output directory `dist`. Add `BACKEND_URL` under
+*Settings → Variables and Secrets*. `functions/api` and `functions/v1` proxy to it at
+runtime (streaming included) and pass the client IP as `X-Real-IP`; Pages serves
+`index.html` for unknown paths on its own.
+
+### Other static hosts
+
+`npm run build` also writes `dist/_redirects` (Netlify-style rules, understood by
+several hosts) and `dist/404.html` (for GitHub Pages and similar). Hosts that cannot
+proxy to another origin need a reverse proxy in front, or use Docker below.
+
+### Docker (nginx)
+
 The `Dockerfile` builds the app and serves it with nginx, which also proxies the
 backend:
 
@@ -51,12 +87,24 @@ docker run -p 8080:80 -e BACKEND_UPSTREAM=your-backend:8080 sumorouter-fe
 | `BACKEND_UPSTREAM` | `backend:8080` | Where nginx forwards `/api/` and `/v1/` |
 | `TRUSTED_PROXIES` | _(unset)_ | Proxies whose `X-Forwarded-For` is trusted (see `real-ip.sh`) |
 
+### Things to know about platform proxies
+
+- **Timeouts.** Netlify and Vercel proxies cut off long requests. A long streamed
+  completion in the playground may be closed early; AI clients (Claude Code, Cursor,
+  ...) can point straight at the backend's URL instead of the dashboard's.
+- **Client IP.** Behind Netlify or Vercel the backend sees the platform's address
+  unless it reads the forwarded headers; per-IP rate limits and IP allow-lists on
+  keys work best with Cloudflare Pages or Docker.
+
 Branding (site name, logo, favicon, Open Graph tags) comes from the backend at
-runtime through `/api/branding/head`, so the same build can serve any brand.
+runtime through `/api/branding`, so the same build can serve any brand.
 
 ## Project layout
 
 ```
+scripts/        hosting.mjs: per-platform proxy + SPA fallback, run after vite build
+functions/      Cloudflare Pages Functions (proxy for /api and /v1)
+cloudflare/     the proxy those functions share
 src/
   pages/        one file per route (playground/ is the chat playground)
   components/   shared UI pieces

@@ -1,0 +1,21 @@
+# Netlify: set BACKEND_URL (e.g. https://api.example.com) under
+# Site configuration -> Environment variables. The build writes dist/_redirects,
+# which proxies /api and /v1 to it and serves index.html for every other path.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
