@@ -35,23 +35,25 @@ export function PageHeader({ title, titleNote, description, actions }: {
   actions?: ReactNode
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div className="space-y-1">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
+      <div className="min-w-0 space-y-2">
         {/* No title when the section sits inside another page's tab. */}
         {title && (
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <Text variant="heading" size="lg" as="h1">{title}</Text>
+            <h1 className="text-2xl font-bold tracking-tight text-kumo-strong sm:text-3xl">{title}</h1>
             {titleNote}
           </div>
         )}
-        {description && <Text variant="secondary">{description}</Text>}
+        {description && (
+          <p className="max-w-2xl text-sm leading-relaxed text-kumo-subtle">{description}</p>
+        )}
       </div>
       {actions && <div className="flex items-center gap-2">{actions}</div>}
     </div>
   )
 }
 
-/** A titled card built on Kumo's LayerCard. */
+/** A titled card built on Kumo's LayerCard, in the landing page's card style. */
 export function Panel({ title, actions, children, className, flush, footer }: {
   title?: ReactNode
   actions?: ReactNode
@@ -63,10 +65,10 @@ export function Panel({ title, actions, children, className, flush, footer }: {
   footer?: ReactNode
 }) {
   return (
-    <LayerCard className={className}>
+    <LayerCard className={`landing-table overflow-hidden rounded-2xl border border-kumo-line shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${className ?? ''}`}>
       {(title || actions) && (
-        <LayerCard.Secondary className="flex min-h-10 items-center justify-between gap-2">
-          <span className="font-medium">{title}</span>
+        <LayerCard.Secondary className="flex min-h-11 items-center justify-between gap-2">
+          <span className="text-sm font-semibold text-kumo-strong">{title}</span>
           {actions}
         </LayerCard.Secondary>
       )}
@@ -78,8 +80,7 @@ export function Panel({ title, actions, children, className, flush, footer }: {
 
 export function StatCard({ label, value, hint, icon }: { label: string; value: ReactNode; hint?: ReactNode; icon?: ReactNode }) {
   return (
-    <LayerCard>
-      <LayerCard.Primary className="space-y-2">
+    <LayerCard className="rounded-2xl"><LayerCard.Primary className="space-y-2">
         <div className="flex items-center justify-between text-kumo-subtle">
           <Text variant="secondary" size="sm">{label}</Text>
           {icon}

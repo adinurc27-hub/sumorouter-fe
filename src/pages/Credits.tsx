@@ -402,8 +402,7 @@ export default function Credits() {
       />
 
       <div className="space-y-6">
-        <LayerCard>
-          <LayerCard.Primary className="flex flex-row flex-wrap items-end justify-between gap-4">
+        <LayerCard className="rounded-2xl"><LayerCard.Primary className="flex flex-row flex-wrap items-end justify-between gap-4">
             <div className="space-y-1">
               <Text variant="secondary" size="sm">{t('credits.balanceCard')}</Text>
               <div className="flex flex-wrap items-baseline gap-x-2">

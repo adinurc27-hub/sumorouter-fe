@@ -34,7 +34,7 @@ const ERRORS = ['400', '401', '402', '403', '404', '429', '502'] as const
 export function ErrorCodes() {
   const { t } = useI18n()
   return (
-    <LayerCard>
+    <LayerCard className="rounded-2xl">
       <LayerCard.Primary className="divide-y divide-kumo-hairline p-0">
         {ERRORS.map((code) => (
           <div key={code} className="flex gap-4 px-4 py-2.5 text-sm">
@@ -210,7 +210,7 @@ export default function QuickStart() {
       />
 
       {/* Progress through the three setup steps. */}
-      <LayerCard className="mb-8">
+      <LayerCard className="mb-8 rounded-2xl">
         <LayerCard.Primary className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0 flex-1">
             <Meter label={t(allDone ? 'qs.allDone' : 'qs.progress')} value={doneCount} max={3} customValue={`${doneCount}/3`} showValue />
