@@ -1,16 +1,15 @@
-import { Badge, Button, Empty, Input, LayerCard, Loader, Select, Table, Text } from '@cloudflare/kumo'
-import { BrainIcon, SealPercentIcon, CaretDownIcon, CaretUpDownIcon, CaretUpIcon, CpuIcon, EyeIcon, MagnifyingGlassIcon, RowsIcon, SparkleIcon, SquaresFourIcon } from '@phosphor-icons/react'
+import { Loader } from '@cloudflare/kumo'
+import { CpuIcon, MagnifyingGlassIcon, SealPercentIcon, SparkleIcon } from '@phosphor-icons/react'
 import { useQuery } from '@tanstack/react-query'
-import { useMemo, useState, type ReactNode } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { CapabilityBadges } from '../components/Capabilities'
+import { useMemo, useState } from 'react'
+import { ProviderLogo } from '../components/ProviderLogo'
 import { TieredPrice } from '../components/TieredPrice'
 import { PageHeader } from '../components/ui'
+import { useI18n } from '../i18n'
 import { api, type DiscountField, type MyModelDiscount, type PublicModel } from '../lib/api'
 import { useAuth } from '../lib/auth'
-import { formatFlatPrice, formatNumber, formatPricePerM, isIdr } from '../lib/format'
-import { scheduleContains } from '../lib/peak'
-import { useI18n } from '../i18n'
+import { formatFlatPrice, formatNumber, formatPricePerM } from '../lib/format'
+import { providerKey, providerName } from '../lib/providerLogo'
 
 /** `price` less `pct` percent (display only; billing rounds the same way). */
 const less = (price: number, pct: number) => Math.round((price * (100 - pct)) / 100)
@@ -82,8 +81,7 @@ function YourDiscountTag({ pct }: { pct: number }) {
       title={t('models.yourDiscount')}
       className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-emerald-500/10 px-1.5 py-px font-sans text-[10px] font-semibold text-emerald-700 dark:text-emerald-300"
     >
-      <SealPercentIcon weight="fill" size={10} />
-      −{formatNumber(pct)}%
+      <SealPercentIcon weight="fill" size={10} />−{formatNumber(pct)}%
     </span>
   )
 }
@@ -108,7 +106,6 @@ function prices(m: PublicModel, field: DiscountField): { peak: number; offpeak: 
       return { peak: m.completion_price_nano, offpeak: m.offpeak_completion_price_nano ?? null }
     case 'cache': {
       const peak = m.cache_read_price_nano ?? m.prompt_price_nano
-      // Without its own off-peak cache price, cached tokens follow the (off-peak) input price when there's no cache price at all.
       const offpeak = m.offpeak_cache_read_price_nano ?? (m.cache_read_price_nano == null ? m.offpeak_prompt_price_nano ?? null : null)
       return { peak, offpeak }
     }
@@ -125,16 +122,13 @@ function longPrice(m: PublicModel, field: DiscountField): number | null {
     case 'output':
       return m.long_completion_price_nano ?? m.completion_price_nano
     case 'cache':
-      // Like billing: the long cache price, else the cache price, else the (long) input price.
       return m.long_cache_read_price_nano ?? m.cache_read_price_nano ?? input
   }
 }
 
-/** 5-minute cache-write price: the set one, else 1.25x the input price (as billed). */
 const writePrice = (set: number | null | undefined, input: number) => set ?? Math.floor((input * 5) / 4)
 
-/** Cache-write prices (normal, off-peak, long), or null when the model has none worth showing:
- * one set by the admin, or a Claude model (Anthropic bills cache writes; most others don't). */
+/** Cache-write prices (normal, off-peak, long), or null when the model has none worth showing. */
 function cacheWrite(m: PublicModel): { peak: number; offpeak: number | null; long: number | null } | null {
   if (m.is_free) return null
   const set = m.cache_write_price_nano != null || m.offpeak_cache_write_price_nano != null || m.long_cache_write_price_nano != null
@@ -154,10 +148,9 @@ const shortTokens = (n: number) =>
   n >= 1_000_000 && n % 100_000 === 0 ? `${n / 1_000_000}M` : n >= 1_000 && n % 100 === 0 ? `${n / 1_000}K` : formatNumber(n)
 
 /** What the price is right now (off-peak when it applies), for sorting. */
-const priceNow = (m: PublicModel, field: DiscountField) => {
-  const p = prices(m, field)
-  return p.offpeak != null && m.offpeak_schedule && scheduleContains(m.offpeak_schedule) ? p.offpeak : p.peak
-}
+
+/** Stripped `/M`: the table header already says prices are per 1M tokens. */
+const noPerM = (nano: number) => formatPricePerM(nano).replace(/\/M$/, '')
 
 /** A price (peak and off-peak when they differ, with the discount label), or a green "Free". */
 function Price({ m, field, align }: { m: PublicModel; field: DiscountField; align?: 'left' | 'right' }) {
@@ -165,14 +158,13 @@ function Price({ m, field, align }: { m: PublicModel; field: DiscountField; alig
   if (m.is_free) return <span className="font-sans font-semibold text-emerald-600 dark:text-emerald-400">{t('models.freePrice')}</span>
   const p = prices(m, field)
   const mine = userPct(m, field)
-  // The user's own discount replaces the public promo label: it is what they pay.
   const discount = !mine && m.discount_label && m.discount_on?.includes(field) ? m.discount_label : undefined
-  const tiered = <TieredPrice peak={p.peak} offpeak={p.offpeak} schedule={m.offpeak_schedule} discount={discount} align={align} compact />
+  const tiered = <TieredPrice peak={p.peak} offpeak={p.offpeak} schedule={m.offpeak_schedule} discount={discount} align={align} compact showPerM={false} />
   const price = mine > 0 && m.public_price ? (
     <span className={`inline-flex flex-col leading-snug ${align === 'right' ? 'items-end' : 'items-start'}`}>
       {tiered}
       <span className={`mt-0.5 flex flex-wrap items-center gap-1 ${align === 'right' ? 'justify-end' : ''}`}>
-        <span className="text-[11px] whitespace-nowrap text-kumo-subtle line-through">{formatPricePerM(m.public_price[field])}</span>
+        <span className="text-[11px] whitespace-nowrap text-kumo-subtle line-through">{noPerM(m.public_price[field])}</span>
         <YourDiscountTag pct={mine} />
       </span>
     </span>
@@ -188,7 +180,7 @@ function Price({ m, field, align }: { m: PublicModel; field: DiscountField; alig
         title={t('models.longHint', { tokens: formatNumber(m.long_context_threshold) })}
       >
         <span className="font-sans text-[10px] whitespace-nowrap">{t('models.longPrice', { tokens })}</span>
-        <span className="whitespace-nowrap">{formatPricePerM(long)}</span>
+        <span className="whitespace-nowrap">{noPerM(long)}</span>
       </span>
     </span>
   )
@@ -199,64 +191,18 @@ function CacheWriteLine({ m }: { m: PublicModel }) {
   const w = cacheWrite(m)
   if (!w) return null
   return (
-    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs" title={t('models.cacheWriteHint')}>
+    <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-[10px] leading-snug" title={t('models.cacheWriteHint')}>
       <span className="text-kumo-subtle">{t('models.cacheWrite')}</span>
       <span className="font-mono text-kumo-strong">
-        <TieredPrice peak={w.peak} offpeak={w.offpeak} schedule={m.offpeak_schedule} compact />
+        <TieredPrice peak={w.peak} offpeak={w.offpeak} schedule={m.offpeak_schedule} compact showPerM={false} />
       </span>
       {w.long != null && m.long_context_threshold != null && (
         <span className="text-kumo-subtle">
-          · {t('models.longPrice', { tokens: shortTokens(m.long_context_threshold) })} <span className="font-mono">{formatPricePerM(w.long)}</span>
+          · {t('models.longPrice', { tokens: shortTokens(m.long_context_threshold) })}{' '}
+          <span className="font-mono">{noPerM(w.long)}</span>
         </span>
       )}
-      <span className="text-[10px] text-kumo-subtle">({t('models.cacheWriteHint')})</span>
     </div>
-  )
-}
-
-function ModelCard({ m }: { m: PublicModel }) {
-  const { t } = useI18n()
-  // Peak and off-peak prices need more room: two per row unless the card itself is wide
-  // (a container query, since in the 3-column grid a card is narrow on a wide screen).
-  const tiered = !m.is_free && (!!m.offpeak_schedule || m.long_context_threshold != null)
-  return (
-    <LayerCard className={m.is_free ? 'ring-2 ring-emerald-500/40' : undefined}>
-      <LayerCard.Primary className="@container flex h-full flex-col gap-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <Text bold truncate>{m.name}</Text>
-            <Text variant="mono-secondary" truncate>{m.slug}</Text>
-          </div>
-          <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
-            {m.is_free && <FreeBadge />}
-            {m.owned_by && <Badge variant="outline">{m.owned_by}</Badge>}
-          </div>
-        </div>
-        <CapabilityBadges vision={m.supports_vision} reasoning={m.supports_reasoning} mode={m.mode} zdr={m.zdr} />
-        {m.description && <Text variant="secondary" size="sm">{m.description}</Text>}
-        <UserLimits m={m} />
-        <MinCharge m={m} />
-        <dl className={`mt-auto grid gap-2 border-t border-kumo-hairline pt-3 text-xs ${tiered ? 'grid-cols-2 gap-y-3 @2xl:grid-cols-4' : isIdr() ? 'grid-cols-2 gap-y-3' : 'grid-cols-4'}`}>
-          <div>
-            <dt className="text-kumo-subtle">{t('models.input')}</dt>
-            <dd className="font-mono text-kumo-strong"><Price m={m} field="input" /></dd>
-          </div>
-          <div>
-            <dt className="text-kumo-subtle">{t('models.output')}</dt>
-            <dd className="font-mono text-kumo-strong"><Price m={m} field="output" /></dd>
-          </div>
-          <div>
-            <dt className="text-kumo-subtle">{t('models.cacheRead')}</dt>
-            <dd className="font-mono text-kumo-strong"><Price m={m} field="cache" /></dd>
-          </div>
-          <div>
-            <dt className="text-kumo-subtle">{t('models.context')}</dt>
-            <dd className="font-mono text-kumo-strong">{m.context_length > 0 ? formatNumber(m.context_length) : '—'}</dd>
-          </div>
-        </dl>
-        <CacheWriteLine m={m} />
-      </LayerCard.Primary>
-    </LayerCard>
   )
 }
 
@@ -265,263 +211,250 @@ function MinCharge({ m }: { m: PublicModel }) {
   const { t } = useI18n()
   if (m.is_free || !m.min_charge_nano || m.min_charge_nano <= 0) return null
   return (
-    <Text variant="secondary" size="xs" title={t('models.minChargeHint')}>
+    <p className="mt-0.5 text-[10px] text-kumo-subtle" title={t('models.minChargeHint')}>
       {t('models.minCharge', { price: formatFlatPrice(m.min_charge_nano) })}
-    </Text>
+    </p>
   )
 }
 
-/** The model's per-user rate limits, when it has any. */
-function UserLimits({ m }: { m: PublicModel }) {
+/** Provider · mode · capabilities, the second line of the model cell on the landing page. */
+function ProviderLine({ m }: { m: PublicModel }) {
   const { t } = useI18n()
-  const parts = [
-    m.user_rpm_limit != null && t('models.limitRpm', { n: formatNumber(m.user_rpm_limit) }),
-    m.user_tpm_limit != null && t('models.limitTpm', { n: formatNumber(m.user_tpm_limit) }),
-    m.user_max_parallel != null && t('models.limitParallel', { n: formatNumber(m.user_max_parallel) }),
-  ].filter(Boolean)
-  if (parts.length === 0) return null
-  return (
-    <Text variant="secondary" size="xs" title={t('models.limitsHint')}>
-      {t('models.limits')}: {parts.join(' · ')}
-    </Text>
-  )
-}
-
-/** Price sort and Vision/Thinking filters are built but hidden for now. */
-const SHOW_LIST_CONTROLS = false
-const SORTS = ['default', 'price-asc', 'price-desc'] as const
-type Sort = (typeof SORTS)[number]
-
-/** Input plus output price per 1M tokens, the usual way to compare model cost. */
-const blendedPrice = (m: PublicModel) => priceNow(m, 'input') + priceNow(m, 'output')
-
-function ToggleChip({ active, onClick, icon, children }: { active: boolean; onClick: () => void; icon: ReactNode; children: ReactNode }) {
-  return (
-    <Button size="sm" variant={active ? 'primary' : 'secondary'} icon={icon} aria-pressed={active} onClick={onClick}>
-      {children}
-    </Button>
-  )
-}
-
-type View = 'card' | 'table'
-const VIEW_KEY = 'sumorouter.models.view'
-
-/** Table columns that can be sorted by clicking their header. */
-const COLUMNS = ['model', 'provider', 'input', 'output', 'cache', 'context'] as const
-type Column = (typeof COLUMNS)[number]
-type Dir = 'asc' | 'desc'
-type ColumnSort = { col: Column; dir: Dir } | null
-
-const byName = (a: PublicModel, b: PublicModel) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })
-
-function compareBy(col: Column, a: PublicModel, b: PublicModel): number {
-  switch (col) {
-    case 'model':
-      return byName(a, b)
-    case 'provider':
-      return (a.owned_by ?? '').localeCompare(b.owned_by ?? '', undefined, { sensitivity: 'base' })
-    case 'input':
-    case 'output':
-    case 'cache':
-      return priceNow(a, col) - priceNow(b, col)
-    case 'context':
-      return a.context_length - b.context_length
+  const parts = [providerName(m.owned_by) || '—']
+  if (m.mode && m.mode !== 'chat') {
+    parts.push(m.mode === 'embedding' ? t('cap.embedding').toLowerCase() : m.mode)
+  } else {
+    if (m.supports_vision) parts.push(t('models.tagVision'))
+    if (m.supports_reasoning) parts.push(t('models.tagReasoning'))
   }
+  return <div className="text-xs text-kumo-subtle">{parts.join(' · ')}</div>
 }
 
-/** Clickable header: asc, then desc, then back to the default order. */
-function SortHead({ col, sort, onSort, align, children }: { col: Column; sort: ColumnSort; onSort: (s: ColumnSort) => void; align?: 'right'; children: ReactNode }) {
-  const dir = sort?.col === col ? sort.dir : null
-  const next: ColumnSort = dir === null ? { col, dir: 'asc' } : dir === 'asc' ? { col, dir: 'desc' } : null
-  const Icon = dir === 'asc' ? CaretUpIcon : dir === 'desc' ? CaretDownIcon : CaretUpDownIcon
+function ModelName({ m }: { m: PublicModel }) {
   return (
-    <Table.Head className={align === 'right' ? 'text-right' : undefined} aria-sort={dir === 'asc' ? 'ascending' : dir === 'desc' ? 'descending' : 'none'}>
-      <button
-        type="button"
-        onClick={() => onSort(next)}
-        className={`inline-flex cursor-pointer items-center gap-1 select-none hover:text-kumo-strong ${align === 'right' ? 'flex-row-reverse' : ''}`}
-      >
-        {children}
-        <Icon size={12} className={dir ? 'text-kumo-strong' : 'text-kumo-subtle opacity-60'} />
-      </button>
-    </Table.Head>
-  )
-}
-
-/** Desktop list: one row per model with prices side by side. */
-function ModelTable({ models, sort, onSort }: { models: PublicModel[]; sort: ColumnSort; onSort: (s: ColumnSort) => void }) {
-  const { t } = useI18n()
-  const head = { sort, onSort }
-  const num = 'text-right font-mono text-sm text-kumo-strong'
-  return (
-    <LayerCard>
-      <LayerCard.Primary className="p-0">
-        <Table>
-          <Table.Header>
-            <Table.Row>
-              <SortHead col="model" {...head}>{t('col.model')}</SortHead>
-              <SortHead col="provider" {...head}>{t('models.provider')}</SortHead>
-              <SortHead col="input" align="right" {...head}>{t('models.input')}</SortHead>
-              <SortHead col="output" align="right" {...head}>{t('models.output')}</SortHead>
-              <SortHead col="cache" align="right" {...head}>{t('models.cacheRead')}</SortHead>
-              <SortHead col="context" align="right" {...head}>{t('models.context')}</SortHead>
-            </Table.Row>
-          </Table.Header>
-          <Table.Body>
-            {models.map((m) => (
-              <Table.Row key={m.slug}>
-                <Table.Cell>
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <Text bold>{m.name}</Text>
-                    {m.is_free && <FreeBadge />}
-                    <CapabilityBadges vision={m.supports_vision} reasoning={m.supports_reasoning} mode={m.mode} zdr={m.zdr} />
-                  </div>
-                  {m.name !== m.slug && <Text variant="mono-secondary">{m.slug}</Text>}
-                  {m.description && <p className="mt-1 max-w-md text-xs text-kumo-subtle line-clamp-2" title={m.description}>{m.description}</p>}
-                  <MinCharge m={m} />
-                </Table.Cell>
-                <Table.Cell>{m.owned_by ? <Badge variant="outline">{m.owned_by}</Badge> : '—'}</Table.Cell>
-                <Table.Cell className={num}><Price m={m} field="input" align="right" /></Table.Cell>
-                <Table.Cell className={num}><Price m={m} field="output" align="right" /></Table.Cell>
-                <Table.Cell className={num}><Price m={m} field="cache" align="right" /></Table.Cell>
-                <Table.Cell className={num}>{m.context_length > 0 ? formatNumber(m.context_length) : '—'}</Table.Cell>
-              </Table.Row>
-            ))}
-          </Table.Body>
-        </Table>
-      </LayerCard.Primary>
-    </LayerCard>
-  )
-}
-
-/** Card / table switch, desktop only (phones always get cards). */
-function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => void }) {
-  const { t } = useI18n()
-  const btn = (v: View, icon: ReactNode, label: string) => (
-    <Button size="sm" variant={view === v ? 'secondary' : 'ghost'} shape="square" icon={icon} aria-label={label} aria-pressed={view === v} onClick={() => onChange(v)} />
-  )
-  return (
-    <div className="ml-auto hidden items-center gap-0.5 rounded-lg border border-kumo-line p-0.5 md:flex" role="group" aria-label={t('models.view')}>
-      {btn('card', <SquaresFourIcon />, t('models.viewCards'))}
-      {btn('table', <RowsIcon />, t('models.viewTable'))}
+    <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+      <span className="truncate font-mono text-[13px] font-medium text-kumo-strong">{m.name}</span>
+      {m.is_free && <FreeBadge />}
     </div>
   )
 }
 
+/** Desktop list: one row per model, in the landing page's table style. */
+function ModelTable({ models }: { models: PublicModel[] }) {
+  const { t } = useI18n()
+  return (
+    <div className="overflow-hidden rounded-2xl border border-kumo-line bg-kumo-base">
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full min-w-[560px] table-fixed border-collapse text-left">
+          <thead>
+            <tr className="border-b border-kumo-line bg-kumo-elevated text-[11px] uppercase tracking-wider text-kumo-subtle">
+              <th className="w-[38%] px-3 py-3 font-semibold sm:px-4">{t('col.model')}</th>
+              <th className="w-[13%] px-3 py-3 font-semibold sm:px-4">{t('models.context')}</th>
+              <th className="w-[16%] px-3 py-3 font-semibold sm:px-4">{t('models.input')}</th>
+              <th className="w-[16%] px-3 py-3 font-semibold sm:px-4">{t('models.output')}</th>
+              <th className="w-[17%] px-3 py-3 font-semibold sm:px-4">{t('models.cache')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {models.map((m) => (
+              <tr key={m.slug} className="border-b border-kumo-line/70 transition last:border-0 hover:bg-kumo-tint/50">
+                <td className="px-3 py-3 sm:px-4">
+                  <div className="flex items-center gap-3">
+                    <ProviderLogo provider={m.owned_by} />
+                    <div className="min-w-0">
+                      <ModelName m={m} />
+                      <ProviderLine m={m} />
+                      <MinCharge m={m} />
+                    </div>
+                  </div>
+                </td>
+                <td className="px-3 py-3 text-sm text-kumo-subtle sm:px-4">
+                  {m.context_length > 0 ? formatNumber(m.context_length) : '—'}
+                </td>
+                <td className="px-3 py-3 text-sm font-medium text-kumo-default sm:px-4">
+                  <Price m={m} field="input" />
+                </td>
+                <td className="px-3 py-3 text-sm font-medium text-kumo-default sm:px-4">
+                  <Price m={m} field="output" />
+                </td>
+                <td className="px-3 py-3 text-sm text-kumo-subtle sm:px-4">
+                  <Price m={m} field="cache" />
+                  <CacheWriteLine m={m} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="divide-y divide-kumo-line md:hidden">
+        {models.map((m) => (
+          <div key={m.slug} className="p-4">
+            <div className="flex items-center gap-3">
+              <ProviderLogo provider={m.owned_by} size={28} />
+              <div className="min-w-0">
+                <ModelName m={m} />
+                <ProviderLine m={m} />
+              </div>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+              <div>
+                <div className="text-kumo-subtle">{t('models.input')}</div>
+                <div className="font-medium text-kumo-default"><Price m={m} field="input" /></div>
+              </div>
+              <div>
+                <div className="text-kumo-subtle">{t('models.output')}</div>
+                <div className="font-medium text-kumo-default"><Price m={m} field="output" /></div>
+              </div>
+              <div>
+                <div className="text-kumo-subtle">{t('models.cacheRead')}</div>
+                <div className="text-kumo-default"><Price m={m} field="cache" /></div>
+              </div>
+              <div>
+                <div className="text-kumo-subtle">{t('models.context')}</div>
+                <div className="text-kumo-default">{m.context_length > 0 ? formatNumber(m.context_length) : '—'}</div>
+              </div>
+            </div>
+            <CacheWriteLine m={m} />
+            <MinCharge m={m} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+type Mode = 'all' | 'chat' | 'embedding'
+
+/** The model catalog in the landing page's layout: filter card + table + mobile rows. */
 export function ModelList({ limit }: { limit?: number }) {
   const { data = [], isLoading } = useModels()
-  const [q, setQ] = useState('')
   const { t } = useI18n()
-  const [view, setViewState] = useState<View>(() => (localStorage.getItem(VIEW_KEY) === 'table' ? 'table' : 'card'))
-  const setView = (v: View) => {
-    setViewState(v)
-    localStorage.setItem(VIEW_KEY, v)
-  }
-  // Sort and capability filters live in the URL so a filtered view can be shared.
-  const [params, setParams] = useSearchParams()
-  const sort: Sort =
-    SHOW_LIST_CONTROLS && (SORTS as readonly string[]).includes(params.get('sort') ?? '') ? (params.get('sort') as Sort) : 'default'
-  const vision = SHOW_LIST_CONTROLS && params.get('vision') === '1'
-  const thinking = SHOW_LIST_CONTROLS && params.get('thinking') === '1'
-  const freeOnly = params.get('free') === '1'
+  const [q, setQ] = useState('')
+  const [mode, setMode] = useState<Mode>('all')
+  const [provider, setProvider] = useState('all')
+  const [freeOnly, setFreeOnly] = useState(false)
+
+  const providerNames = useMemo(() => {
+    const map = new Map<string, string>()
+    for (const m of data) {
+      if (!m.owned_by) continue
+      map.set(providerKey(m.owned_by), providerName(m.owned_by) ?? m.owned_by)
+    }
+    return Array.from(map.entries()).sort((a, b) => a[1].localeCompare(b[1]))
+  }, [data])
   const freeCount = data.filter((m) => m.is_free).length
-  const setParam = (key: string, value: string | null) => setParamsMany({ [key]: value })
-  const setParamsMany = (values: Record<string, string | null>) =>
-    setParams(
-      (p) => {
-        const next = new URLSearchParams(p)
-        for (const [key, value] of Object.entries(values)) {
-          if (value == null) next.delete(key)
-          else next.set(key, value)
-        }
-        return next
-      },
-      { replace: true },
-    )
-  // Column sort from the table headers, also kept in the URL (?by=input&dir=desc).
-  const by = params.get('by')
-  const columnSort: ColumnSort =
-    by && (COLUMNS as readonly string[]).includes(by) ? { col: by as Column, dir: params.get('dir') === 'desc' ? 'desc' : 'asc' } : null
-  const setColumnSort = (s: ColumnSort) => setParamsMany({ by: s?.col ?? null, dir: s?.dir === 'desc' ? 'desc' : null })
+  const modes: { value: Mode; label: string }[] = [
+    { value: 'all', label: t('models.modeAll') },
+    { value: 'chat', label: t('models.modeChat') },
+    { value: 'embedding', label: t('models.modeEmbedding') },
+  ]
 
   const matches = data
+    .filter((m) => (mode === 'all' ? true : m.mode === mode))
+    .filter((m) => (provider === 'all' ? true : providerKey(m.owned_by) === provider))
+    .filter((m) => (!freeOnly ? true : m.is_free))
     .filter((m) => `${m.slug} ${m.name} ${m.owned_by} ${m.description ?? ''}`.toLowerCase().includes(q.toLowerCase()))
-    .filter((m) => (!vision || m.supports_vision) && (!thinking || m.supports_reasoning) && (!freeOnly || m.is_free))
-  // A column sort wins; otherwise free models first, then by model name. Ties fall back to name.
-  matches.sort((a, b) => {
-    if (columnSort) return (columnSort.dir === 'asc' ? 1 : -1) * compareBy(columnSort.col, a, b) || byName(a, b)
-    if (sort === 'default') return Number(!!b.is_free) - Number(!!a.is_free) || byName(a, b)
-    return (sort === 'price-asc' ? 1 : -1) * (blendedPrice(a) - blendedPrice(b))
-  })
-  const filtered = matches.slice(0, limit)
-  const discounted = data.filter((m) => m.user_discount).length
-  const narrowed = q.trim() !== '' || vision || thinking || freeOnly
+    .sort((a, b) => Number(!!b.is_free) - Number(!!a.is_free) || a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }))
+  const shown = matches.slice(0, limit)
+  const narrowed = q.trim() !== '' || mode !== 'all' || provider !== 'all' || freeOnly
 
   return (
     <div className="space-y-4">
       {!limit && (
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-full sm:w-72">
-            <MagnifyingGlassIcon className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-kumo-subtle" />
-            <Input aria-label={t('models.search')} placeholder={t('models.search')} value={q} onChange={(e) => setQ(e.target.value)} className="w-full pl-9" />
-          </div>
-          {SHOW_LIST_CONTROLS && (
-            <>
-              <Select
-                aria-label={t('models.sort')}
-                className="min-w-48"
-                value={sort}
-                onValueChange={(v) => setParam('sort', v === 'default' ? null : (v as string))}
-                items={{ default: t('models.sortDefault'), 'price-asc': t('models.sortPriceAsc'), 'price-desc': t('models.sortPriceDesc') }}
+        <div className="rounded-2xl border border-kumo-line bg-kumo-base p-4 sm:p-5">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+            <div className="relative flex-1">
+              <MagnifyingGlassIcon
+                size={17}
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-kumo-subtle"
               />
-              <ToggleChip active={vision} onClick={() => setParam('vision', vision ? null : '1')} icon={<EyeIcon />}>{t('cap.vision')}</ToggleChip>
-              <ToggleChip active={thinking} onClick={() => setParam('thinking', thinking ? null : '1')} icon={<BrainIcon />}>{t('cap.thinking')}</ToggleChip>
-            </>
-          )}
-          {freeCount > 0 && (
-            <button
-              type="button"
-              aria-pressed={freeOnly}
-              onClick={() => setParam('free', freeOnly ? null : '1')}
-              className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition ${
-                freeOnly
-                  ? 'bg-linear-to-r from-emerald-500 to-teal-500 text-white shadow-sm shadow-emerald-500/30'
-                  : 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300'
-              }`}
-            >
-              <SparkleIcon weight="fill" />
-              {t('models.freeFilter', { n: freeCount })}
-            </button>
-          )}
-          {!isLoading && (
-            <Text variant="secondary" size="sm">
-              <span className="sm:ml-1">{t(narrowed ? 'models.countFiltered' : 'models.count', { n: matches.length, total: data.length })}</span>
-            </Text>
-          )}
-          <ViewToggle view={view} onChange={setView} />
-        </div>
-      )}
-      {!limit && discounted > 0 && (
-        <div className="flex items-start gap-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-4 py-3 text-sm text-kumo-default">
-          <SealPercentIcon weight="fill" size={18} className="mt-px shrink-0 text-emerald-600 dark:text-emerald-400" />
-          <span>{t('models.yourDiscountBanner', { n: discounted })}</span>
-        </div>
-      )}
-      {isLoading ? (
-        <div className="grid place-items-center py-16"><Loader /></div>
-      ) : filtered.length === 0 ? (
-        <Empty icon={<CpuIcon size={40} />} title={t('models.emptyTitle')} description={t(vision || thinking || freeOnly ? 'models.emptyFilterDesc' : 'models.emptyDesc')} />
-      ) : (
-        <>
-          {view === 'table' && (
-            <div className="hidden md:block">
-              <ModelTable models={filtered} sort={columnSort} onSort={setColumnSort} />
+              <input
+                type="search"
+                value={q}
+                onChange={(event) => setQ(event.target.value)}
+                placeholder={t('models.search')}
+                aria-label={t('models.search')}
+                className="h-10 w-full rounded-lg border border-kumo-line bg-kumo-control pl-9 pr-3 text-sm text-kumo-default outline-none transition placeholder:text-kumo-subtle focus:border-brand/40 focus:ring-2 focus:ring-brand/20"
+              />
             </div>
-          )}
-          <div className={`grid gap-4 md:grid-cols-2 xl:grid-cols-3 ${view === 'table' ? 'md:hidden' : ''}`}>
-            {filtered.map((m) => <ModelCard key={m.slug} m={m} />)}
+
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1 rounded-lg border border-kumo-line bg-kumo-elevated p-1">
+                {modes.map((item) => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    onClick={() => setMode(item.value)}
+                    aria-pressed={mode === item.value}
+                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
+                      mode === item.value
+                        ? 'bg-kumo-base text-kumo-strong shadow-sm ring-1 ring-kumo-line'
+                        : 'text-kumo-subtle hover:text-kumo-strong'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+
+              <select
+                value={provider}
+                onChange={(event) => setProvider(event.target.value)}
+                aria-label={t('models.provider')}
+                className="h-10 rounded-lg border border-kumo-line bg-kumo-control px-3 text-sm text-kumo-default outline-none transition focus:border-brand/40 focus:ring-2 focus:ring-brand/20"
+              >
+                <option value="all">{t('models.allProviders')}</option>
+                {providerNames.map(([key, name]) => (
+                  <option key={key} value={key}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+
+              {freeCount > 0 && (
+                <button
+                  type="button"
+                  aria-pressed={freeOnly}
+                  onClick={() => setFreeOnly((value) => !value)}
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition ${
+                    freeOnly
+                      ? 'bg-linear-to-r from-emerald-500 to-teal-500 text-white shadow-sm shadow-emerald-500/30'
+                      : 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300'
+                  }`}
+                >
+                  <SparkleIcon weight="fill" />
+                  {t('models.freeFilter', { n: freeCount })}
+                </button>
+              )}
+            </div>
           </div>
-        </>
+
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-kumo-subtle">
+            <span>
+              <strong className="font-semibold text-kumo-strong">{matches.length}</strong> {t('models.countShownLabel')}
+            </span>
+            <span className="text-kumo-line">•</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-0.5 font-medium text-brand-strong">
+              <SparkleIcon size={11} weight="fill" />
+              {t('models.catalogBadge')}
+            </span>
+          </div>
+        </div>
+      )}
+
+      {isLoading ? (
+        <div className="grid place-items-center rounded-2xl border border-kumo-line bg-kumo-base py-16">
+          <Loader size="lg" />
+        </div>
+      ) : shown.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-kumo-line bg-kumo-base py-16 text-center">
+          <CpuIcon size={40} className="mx-auto text-kumo-subtle" />
+          <p className="mt-3 text-sm font-medium text-kumo-strong">{t('models.emptyTitle')}</p>
+          <p className="mt-1 text-sm text-kumo-subtle">{t(narrowed ? 'models.emptyFilterDesc' : 'models.emptyDesc')}</p>
+        </div>
+      ) : (
+        <ModelTable models={shown} />
       )}
     </div>
   )
@@ -533,6 +466,7 @@ export default function Models() {
     <>
       <PageHeader title={t('models.title')} description={t('models.subtitle')} />
       <ModelList />
+      <p className="mt-4 text-center text-xs leading-relaxed text-kumo-subtle">{t('models.priceNote')}</p>
     </>
   )
 }

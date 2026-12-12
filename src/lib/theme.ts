@@ -5,8 +5,7 @@ const KEY = 'sumorouter.mode'
 const listeners = new Set<() => void>()
 
 let mode: Mode =
-  (localStorage.getItem(KEY) as Mode | null) ??
-  (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  (localStorage.getItem(KEY) as Mode | null) ?? 'light'
 
 // Kumo switches themes via the `data-mode` attribute on <html>.
 const apply = () => document.documentElement.setAttribute('data-mode', mode)
