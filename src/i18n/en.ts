@@ -232,6 +232,8 @@ export const en: Messages = {
   'forgot.submit': 'Send reset link',
   'forgot.sentTitle': 'Check your email',
   'forgot.sentDesc': 'If an account exists for {email}, a reset link is on its way. It works for 1 hour.',
+  'forgot.spamHint': 'Cannot find the email? Check the Spam or Promotions folder and mark it not spam so future emails reach your inbox.',
+  'verify.spamHint': 'Cannot find the email? Check the Spam or Promotions folder and mark it not spam.',
   'forgot.backToLogin': 'Back to sign in',
   'reset.title': 'Choose a new password',
   'reset.desc': 'Your other sign-in methods stay the same.',

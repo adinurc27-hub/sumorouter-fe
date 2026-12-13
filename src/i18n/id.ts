@@ -230,6 +230,8 @@ export const id = {
   'forgot.submit': 'Kirim link reset',
   'forgot.sentTitle': 'Cek email Anda',
   'forgot.sentDesc': 'Jika ada akun untuk {email}, link reset sedang dikirim. Link berlaku 1 jam.',
+  'forgot.spamHint': 'Tidak menemukan email? Cek folder Spam atau Promosi, lalu tandai bukan spam agar email berikutnya masuk Kotak Masuk.',
+  'verify.spamHint': 'Tidak menemukan email? Cek folder Spam atau Promosi, lalu tandai bukan spam.',
   'forgot.backToLogin': 'Kembali ke login',
   'reset.title': 'Buat password baru',
   'reset.desc': 'Metode login lain tidak berubah.',

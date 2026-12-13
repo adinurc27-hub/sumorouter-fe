@@ -78,6 +78,7 @@ export function CheckEmail({ email, onBack }: { email: string; onBack?: () => vo
           <EnvelopeSimpleIcon size={36} className="mx-auto text-kumo-brand" />
           <Text variant="heading" as="h1">{t('verify.title')}</Text>
           <Text variant="secondary" size="sm">{t('verify.desc', { email })}</Text>
+          <Text variant="secondary" size="xs">{t('verify.spamHint')}</Text>
         </div>
         <Input
           label={t('verify.code')}
@@ -190,6 +191,7 @@ export function ForgotPassword() {
           <EnvelopeSimpleIcon size={36} className="mx-auto text-kumo-brand" />
           <Text variant="heading" as="h1">{t('forgot.sentTitle')}</Text>
           <Text variant="secondary" size="sm">{t('forgot.sentDesc', { email })}</Text>
+          <Text variant="secondary" size="xs">{t('forgot.spamHint')}</Text>
           <Link href="/login">{t('forgot.backToLogin')}</Link>
         </div>
       ) : (
