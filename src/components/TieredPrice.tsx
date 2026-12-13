@@ -39,7 +39,7 @@ export function DiscountTag({ label, className = '' }: { label: string; classNam
  * One price per 1M tokens. With an off-peak price it shows both, off-peak
  * first (as on Sumopod's price list); the one that applies right now is bold.
  */
-export function TieredPrice({ peak, offpeak, schedule, discount, align = 'left', compact, showPerM }: {
+export function TieredPrice({ peak, offpeak, schedule, discount, align = 'left', compact, showPerM, formatPrice }: {
   peak: number
   /** When the off-peak price applies; shown on hover. */
   schedule?: OffpeakSchedule | null
@@ -52,6 +52,8 @@ export function TieredPrice({ peak, offpeak, schedule, discount, align = 'left',
   compact?: boolean
   /** Drop the `/M` suffix; the table header already says the price is per 1M tokens. */
   showPerM?: boolean
+  /** Override the per-1M formatter (e.g. a page-local currency toggle). */
+  formatPrice?: (nano: number) => string
 }) {
   const { t } = useI18n()
   const tiered = offpeak != null && offpeak !== peak
@@ -59,7 +61,7 @@ export function TieredPrice({ peak, offpeak, schedule, discount, align = 'left',
   const off = scheduleContains(sched)
   const justify = align === 'right' ? 'justify-end' : ''
   const tag = discount ? <DiscountTag label={discount} /> : null
-  const format = showPerM === false ? (nano: number) => formatPricePerM(nano).replace(/\/M$/, '') : formatPricePerM
+  const format = formatPrice ?? (showPerM === false ? (nano: number) => formatPricePerM(nano).replace(/\/M$/, '') : formatPricePerM)
   if (!tiered) {
     return (
       <span className={`inline-flex flex-wrap items-center gap-1 ${justify}`}>
