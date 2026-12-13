@@ -1,5 +1,5 @@
 import { Badge, Banner, Button, Dialog, Empty, Input, LayerCard, LinkButton, Pagination, Table, Tabs, Text } from '@cloudflare/kumo'
-import { ArrowSquareOutIcon, CheckCircleIcon, ClockIcon, DownloadSimpleIcon, PlusIcon, ProhibitIcon, QrCodeIcon, ReceiptIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
+import { ArrowSquareOutIcon, CheckCircleIcon, ClockIcon, DownloadSimpleIcon, PlusIcon, ProhibitIcon, QrCodeIcon, ReceiptIcon, WalletIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -427,15 +427,31 @@ export default function Credits() {
             </div>
           </div>
         )}
-        <LayerCard className="rounded-2xl"><LayerCard.Primary className="flex flex-row flex-wrap items-end justify-between gap-4">
-            <div className="space-y-1">
-              <Text variant="secondary" size="sm">{t('credits.balanceCard')}</Text>
+        <LayerCard className="overflow-hidden rounded-2xl border border-brand/20 bg-gradient-to-br from-brand-soft via-kumo-base to-kumo-base">
+          <LayerCard.Primary className="flex flex-row flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-strong">
+                <WalletIcon size={14} weight="fill" />
+                {t('credits.balanceCard')}
+              </div>
               <div className="flex flex-wrap items-baseline gap-x-2">
-                <span className="font-mono text-3xl font-semibold text-kumo-strong">{formatBalance(balance)}</span>
+                <span className="font-mono text-4xl font-bold tracking-tight text-kumo-strong">{formatBalance(balance)}</span>
                 {cfg && !idr && balance > 0 && <span className="text-kumo-subtle">≈ {formatIdrEstimate(nanoToUsd(balance), cfg.idr_per_usd).slice(1)}</span>}
               </div>
+              {cfg && !idr && <Text variant="secondary" size="xs">{t('credits.rateLine', { rate: formatIdr(cfg.idr_per_usd) })}</Text>}
             </div>
-            {cfg && !idr && <Text variant="secondary" size="xs">{t('credits.rateLine', { rate: formatIdr(cfg.idr_per_usd) })}</Text>}
+            <div className="flex flex-wrap items-center gap-2 text-[11px]">
+              {data?.completed != null && (
+                <span className="rounded-full bg-kumo-base/80 px-3 py-1 font-medium text-kumo-subtle ring-1 ring-kumo-line">
+                  {t('credits.topupsDone', { n: formatNumber(data.completed) })}
+                </span>
+              )}
+              {pending && (
+                <span className="rounded-full bg-brand-soft px-3 py-1 font-medium text-brand-strong ring-1 ring-brand/20">
+                  {t('credits.pendingShort')}
+                </span>
+              )}
+            </div>
           </LayerCard.Primary>
         </LayerCard>
 

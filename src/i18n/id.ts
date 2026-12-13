@@ -484,6 +484,8 @@ export const id = {
   'credits.amountPlaceholder': 'Masukkan nominal',
   'credits.noRefund': 'Saldo yang sudah ditambahkan tidak bisa di-refund atau ditarik.',
   'credits.balanceCard': 'Saldo kredit',
+  'credits.topupsDone': '{n} top-up selesai',
+  'credits.pendingShort': 'Menunggu pembayaran',
   'credits.rateLine': 'Kurs {rate} per 1 USD',
   'credits.redirectNote': 'Halaman pembayaran akan terbuka di tab baru.',
   'credits.range': 'Minimal {min}, maksimal {max}',

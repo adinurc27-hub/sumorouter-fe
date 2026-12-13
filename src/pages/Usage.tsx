@@ -287,7 +287,7 @@ function UsageChart({ summary }: { summary: UsageSummary }) {
 /** Compact headline number with an optional caption below it. */
 function Metric({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-xl border border-kumo-hairline bg-kumo-base px-4 py-3">
+    <div className="rounded-2xl border border-kumo-hairline bg-kumo-base px-4 py-3">
       <div className="text-xs text-kumo-subtle">{label}</div>
       <div className="mt-1 font-mono text-2xl font-semibold text-kumo-strong">{value}</div>
       {sub && <div className="mt-0.5 truncate text-xs text-kumo-subtle">{sub}</div>}
