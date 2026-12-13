@@ -232,6 +232,26 @@ The account includes 1,000 email credits; top up from Sumopod → Email SMTP.
 To rotate the SMTP password: create a new credential in Sumopod, paste it into
 Settings → Email, save, send a test, then delete the old credential.
 
+### Deliverability
+
+Templates for signup confirmation and password reset are customized in Indonesian
+with a plain-text link fallback and a footer naming the site and its URL. Keep them
+that way: very short emails containing a single link are what phishing looks like,
+so extra context and a branded footer help filters.
+
+Gmail decides spam placement mainly from sender reputation, and `gorouter.biz.id`
+is a new sending domain. Expect a warm-up period even when authentication passes.
+Ways to speed it up:
+
+- Ask recipients to open the message and press **Not spam** — the strongest signal.
+- Send steady, low volume; avoid bursts and never buy lists.
+- Keep SPF, DKIM, and DMARC aligned (records above), and leave DMARC at `p=none`
+  until reports show both pass, then move to `p=quarantine`.
+- Do not switch sender addresses between `admin@`, `no-reply@`, etc. Pick one.
+
+To check authentication, open the received message in Gmail → **Show original**
+and confirm `SPF: pass`, `DKIM: pass` with `d=gorouter.biz.id`, and `DMARC: pass`.
+
 ## Known limitations
 
 - **No Cloudflare Access on admin.** The zone is hosted at Sumopod, so Cloudflare
