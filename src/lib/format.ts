@@ -81,12 +81,14 @@ export const formatUsdPrecise = (nano: number) => formatIn(active, nano, 'precis
 export const formatUsdFixed = (nano: number) => formatIn('usd', nano, 'precise')
 
 /** A flat price (e.g. a minimum charge per request): trailing zeros trimmed, like the per-1M prices. */
-export function formatFlatPrice(nano: number) {
+export function formatFlatPriceAs(currency: Currency, nano: number) {
   const v = nano / NANO
-  if (active === 'idr') return rupiah(v, Math.abs(v) < 1 ? 4 : 2)
+  if (currency === 'idr') return rupiah(v, Math.abs(v) < 1 ? 4 : 2)
   const [int, dec = ''] = v.toFixed(6).replace(/0+$/, '').split('.')
   return `$${int}.${dec.padEnd(2, '0')}`
 }
+
+export const formatFlatPrice = (nano: number) => formatFlatPriceAs(active, nano)
 
 function perM(currency: Currency, nano: number) {
   const v = nano / NANO

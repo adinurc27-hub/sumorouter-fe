@@ -6,10 +6,22 @@ import { ProviderLogo } from '../components/ProviderLogo'
 import { TieredPrice } from '../components/TieredPrice'
 import { PageHeader } from '../components/ui'
 import { useI18n } from '../i18n'
-import { api, type DiscountField, type MyModelDiscount, type PublicModel } from '../lib/api'
+import { api, billingConfigQuery, type DiscountField, type MyModelDiscount, type PublicModel } from '../lib/api'
 import { useAuth } from '../lib/auth'
-import { formatFlatPrice, formatNumber, formatPricePerM } from '../lib/format'
+import { formatFlatPriceAs, formatNumber, formatPricePerMAs, type Currency } from '../lib/format'
 import { providerKey, providerName } from '../lib/providerLogo'
+
+type PriceFormat = (nano: number) => string
+const CURRENCY_KEY = 'sumorouter.models.currency'
+
+function storedCurrency(): Currency | null {
+  try {
+    const value = localStorage.getItem(CURRENCY_KEY)
+    return value === 'usd' || value === 'idr' ? value : null
+  } catch {
+    return null
+  }
+}
 
 /** `price` less `pct` percent (display only; billing rounds the same way). */
 const less = (price: number, pct: number) => Math.round((price * (100 - pct)) / 100)
@@ -150,21 +162,20 @@ const shortTokens = (n: number) =>
 /** What the price is right now (off-peak when it applies), for sorting. */
 
 /** Stripped `/M`: the table header already says prices are per 1M tokens. */
-const noPerM = (nano: number) => formatPricePerM(nano).replace(/\/M$/, '')
 
 /** A price (peak and off-peak when they differ, with the discount label), or a green "Free". */
-function Price({ m, field, align }: { m: PublicModel; field: DiscountField; align?: 'left' | 'right' }) {
+function Price({ m, field, align, formatPrice }: { m: PublicModel; field: DiscountField; align?: 'left' | 'right'; formatPrice: PriceFormat }) {
   const { t } = useI18n()
   if (m.is_free) return <span className="font-sans font-semibold text-emerald-600 dark:text-emerald-400">{t('models.freePrice')}</span>
   const p = prices(m, field)
   const mine = userPct(m, field)
   const discount = !mine && m.discount_label && m.discount_on?.includes(field) ? m.discount_label : undefined
-  const tiered = <TieredPrice peak={p.peak} offpeak={p.offpeak} schedule={m.offpeak_schedule} discount={discount} align={align} compact showPerM={false} />
+  const tiered = <TieredPrice peak={p.peak} offpeak={p.offpeak} schedule={m.offpeak_schedule} discount={discount} align={align} compact formatPrice={formatPrice} />
   const price = mine > 0 && m.public_price ? (
     <span className={`inline-flex flex-col leading-snug ${align === 'right' ? 'items-end' : 'items-start'}`}>
       {tiered}
       <span className={`mt-0.5 flex flex-wrap items-center gap-1 ${align === 'right' ? 'justify-end' : ''}`}>
-        <span className="text-[11px] whitespace-nowrap text-kumo-subtle line-through">{noPerM(m.public_price[field])}</span>
+        <span className="text-[11px] whitespace-nowrap text-kumo-subtle line-through">{formatPrice(m.public_price[field])}</span>
         <YourDiscountTag pct={mine} />
       </span>
     </span>
@@ -180,13 +191,13 @@ function Price({ m, field, align }: { m: PublicModel; field: DiscountField; alig
         title={t('models.longHint', { tokens: formatNumber(m.long_context_threshold) })}
       >
         <span className="font-sans text-[10px] whitespace-nowrap">{t('models.longPrice', { tokens })}</span>
-        <span className="whitespace-nowrap">{noPerM(long)}</span>
+        <span className="whitespace-nowrap">{formatPrice(long)}</span>
       </span>
     </span>
   )
 }
 
-function CacheWriteLine({ m }: { m: PublicModel }) {
+function CacheWriteLine({ m, formatPrice }: { m: PublicModel; formatPrice: PriceFormat }) {
   const { t } = useI18n()
   const w = cacheWrite(m)
   if (!w) return null
@@ -194,12 +205,12 @@ function CacheWriteLine({ m }: { m: PublicModel }) {
     <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-[10px] leading-snug" title={t('models.cacheWriteHint')}>
       <span className="text-kumo-subtle">{t('models.cacheWrite')}</span>
       <span className="font-mono text-kumo-strong">
-        <TieredPrice peak={w.peak} offpeak={w.offpeak} schedule={m.offpeak_schedule} compact showPerM={false} />
+        <TieredPrice peak={w.peak} offpeak={w.offpeak} schedule={m.offpeak_schedule} compact formatPrice={formatPrice} />
       </span>
       {w.long != null && m.long_context_threshold != null && (
         <span className="text-kumo-subtle">
           · {t('models.longPrice', { tokens: shortTokens(m.long_context_threshold) })}{' '}
-          <span className="font-mono">{noPerM(w.long)}</span>
+          <span className="font-mono">{formatPrice(w.long)}</span>
         </span>
       )}
     </div>
@@ -207,12 +218,12 @@ function CacheWriteLine({ m }: { m: PublicModel }) {
 }
 
 /** The model's minimum charge per request, when it has one. */
-function MinCharge({ m }: { m: PublicModel }) {
+function MinCharge({ m, formatFlat }: { m: PublicModel; formatFlat: PriceFormat }) {
   const { t } = useI18n()
   if (m.is_free || !m.min_charge_nano || m.min_charge_nano <= 0) return null
   return (
     <p className="mt-0.5 text-[10px] text-kumo-subtle" title={t('models.minChargeHint')}>
-      {t('models.minCharge', { price: formatFlatPrice(m.min_charge_nano) })}
+      {t('models.minCharge', { price: formatFlat(m.min_charge_nano) })}
     </p>
   )
 }
@@ -240,7 +251,7 @@ function ModelName({ m }: { m: PublicModel }) {
 }
 
 /** Desktop list: one row per model, in the landing page's table style. */
-function ModelTable({ models }: { models: PublicModel[] }) {
+function ModelTable({ models, formatPrice, formatFlat }: { models: PublicModel[]; formatPrice: PriceFormat; formatFlat: PriceFormat }) {
   const { t } = useI18n()
   return (
     <div className="overflow-hidden rounded-2xl border border-kumo-line bg-kumo-base">
@@ -264,7 +275,7 @@ function ModelTable({ models }: { models: PublicModel[] }) {
                     <div className="min-w-0">
                       <ModelName m={m} />
                       <ProviderLine m={m} />
-                      <MinCharge m={m} />
+                      <MinCharge m={m} formatFlat={formatFlat} />
                     </div>
                   </div>
                 </td>
@@ -272,14 +283,14 @@ function ModelTable({ models }: { models: PublicModel[] }) {
                   {m.context_length > 0 ? formatNumber(m.context_length) : '—'}
                 </td>
                 <td className="px-3 py-3 text-sm font-medium text-kumo-default sm:px-4">
-                  <Price m={m} field="input" />
+                  <Price m={m} field="input" formatPrice={formatPrice} />
                 </td>
                 <td className="px-3 py-3 text-sm font-medium text-kumo-default sm:px-4">
-                  <Price m={m} field="output" />
+                  <Price m={m} field="output" formatPrice={formatPrice} />
                 </td>
                 <td className="px-3 py-3 text-sm text-kumo-subtle sm:px-4">
-                  <Price m={m} field="cache" />
-                  <CacheWriteLine m={m} />
+                  <Price m={m} field="cache" formatPrice={formatPrice} />
+                  <CacheWriteLine m={m} formatPrice={formatPrice} />
                 </td>
               </tr>
             ))}
@@ -300,23 +311,23 @@ function ModelTable({ models }: { models: PublicModel[] }) {
             <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
               <div>
                 <div className="text-kumo-subtle">{t('models.input')}</div>
-                <div className="font-medium text-kumo-default"><Price m={m} field="input" /></div>
+                <div className="font-medium text-kumo-default"><Price m={m} field="input" formatPrice={formatPrice} /></div>
               </div>
               <div>
                 <div className="text-kumo-subtle">{t('models.output')}</div>
-                <div className="font-medium text-kumo-default"><Price m={m} field="output" /></div>
+                <div className="font-medium text-kumo-default"><Price m={m} field="output" formatPrice={formatPrice} /></div>
               </div>
               <div>
                 <div className="text-kumo-subtle">{t('models.cacheRead')}</div>
-                <div className="text-kumo-default"><Price m={m} field="cache" /></div>
+                <div className="text-kumo-default"><Price m={m} field="cache" formatPrice={formatPrice} /></div>
               </div>
               <div>
                 <div className="text-kumo-subtle">{t('models.context')}</div>
                 <div className="text-kumo-default">{m.context_length > 0 ? formatNumber(m.context_length) : '—'}</div>
               </div>
             </div>
-            <CacheWriteLine m={m} />
-            <MinCharge m={m} />
+            <CacheWriteLine m={m} formatPrice={formatPrice} />
+            <MinCharge m={m} formatFlat={formatFlat} />
           </div>
         ))}
       </div>
@@ -334,6 +345,23 @@ export function ModelList({ limit }: { limit?: number }) {
   const [mode, setMode] = useState<Mode>('all')
   const [provider, setProvider] = useState('all')
   const [freeOnly, setFreeOnly] = useState(false)
+  const { data: billing } = useQuery(billingConfigQuery)
+  const base: Currency = billing?.currency === 'usd' ? 'usd' : 'idr'
+  const rate = billing?.idr_per_usd ?? 0
+  const [preferred, setPreferred] = useState<Currency | null>(storedCurrency)
+  const currency = preferred && (preferred === base || rate > 0) ? preferred : base
+  const choose = (next: Currency) => {
+    if (next !== base && rate <= 0) return
+    setPreferred(next)
+    try {
+      localStorage.setItem(CURRENCY_KEY, next)
+    } catch {
+      // Private mode: the choice just lasts for this visit.
+    }
+  }
+  const convert = (nano: number) => (currency === base ? nano : currency === 'usd' ? nano / rate : nano * rate)
+  const formatPrice = (nano: number) => formatPricePerMAs(currency, convert(nano)).replace(/\/M$/, '')
+  const formatFlat = (nano: number) => formatFlatPriceAs(currency, convert(nano))
 
   const providerNames = useMemo(() => {
     const map = new Map<string, string>()
@@ -439,6 +467,41 @@ export function ModelList({ limit }: { limit?: number }) {
               <SparkleIcon size={11} weight="fill" />
               {t('models.catalogBadge')}
             </span>
+            <div
+              className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-kumo-line bg-kumo-elevated p-0.5"
+              role="group"
+              aria-label={t('models.currency')}
+              title={rate > 0 ? t('models.rateHint', { rate: formatNumber(rate) }) : undefined}
+            >
+              <button
+                type="button"
+                aria-pressed={currency === 'usd'}
+                disabled={base !== 'usd' && rate <= 0}
+                onClick={() => choose('usd')}
+                title={t('models.currencyUsd')}
+                className={`inline-flex h-6 min-w-8 items-center justify-center rounded-md px-2 transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                  currency === 'usd'
+                    ? 'bg-kumo-base text-kumo-strong shadow-sm ring-1 ring-kumo-line'
+                    : 'text-kumo-subtle hover:text-kumo-strong'
+                }`}
+              >
+                <span className="font-mono text-sm font-semibold leading-none">$</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={currency === 'idr'}
+                disabled={base !== 'idr' && rate <= 0}
+                onClick={() => choose('idr')}
+                title={t('models.currencyIdr')}
+                className={`inline-flex h-6 min-w-8 items-center justify-center rounded-md px-2 transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                  currency === 'idr'
+                    ? 'bg-kumo-base text-kumo-strong shadow-sm ring-1 ring-kumo-line'
+                    : 'text-kumo-subtle hover:text-kumo-strong'
+                }`}
+              >
+                <span className="text-[11px] font-semibold leading-none">Rp</span>
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -454,7 +517,7 @@ export function ModelList({ limit }: { limit?: number }) {
           <p className="mt-1 text-sm text-kumo-subtle">{t(narrowed ? 'models.emptyFilterDesc' : 'models.emptyDesc')}</p>
         </div>
       ) : (
-        <ModelTable models={shown} />
+        <ModelTable models={shown} formatPrice={formatPrice} formatFlat={formatFlat} />
       )}
     </div>
   )
