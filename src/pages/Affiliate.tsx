@@ -9,7 +9,7 @@ import { formatDate, formatMoney, formatNumber, formatUsd } from '../lib/format'
 
 function Stat({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="rounded-xl border border-kumo-hairline bg-kumo-base p-4">
+    <div className="rounded-2xl border border-kumo-hairline bg-kumo-base p-4">
       <Text variant="secondary" size="xs">{label}</Text>
       <div className="mt-1 text-xl font-semibold text-kumo-strong">{value}</div>
     </div>
@@ -34,7 +34,7 @@ export default function Affiliate() {
     <>
       <PageHeader title={t('nav.affiliate')} description={t('aff.subtitle')} />
       <div className="space-y-6">
-        <LayerCard>
+        <LayerCard className="rounded-2xl">
           <LayerCard.Primary className="space-y-3">
             <Text bold>{t('aff.yourLink')}</Text>
             <ClipboardText text={data.link ?? ''} size="base" />

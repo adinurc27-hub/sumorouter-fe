@@ -75,7 +75,7 @@ function BuyDialog({ pkg, cfg }: { pkg: Package; cfg: BillingConfig | undefined 
       disabled={disabled}
       onClick={() => setMethod(value)}
       aria-pressed={method === value}
-      className={`flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-left transition disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left transition disabled:cursor-not-allowed disabled:opacity-50 ${
         method === value ? 'border-kumo-brand/50 bg-kumo-brand/10' : 'border-kumo-line hover:bg-kumo-tint'
       }`}
     >

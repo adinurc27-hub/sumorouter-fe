@@ -14,7 +14,7 @@ function AllowanceCard({ a, cfg }: { a: FreeAllowance; cfg?: BillingConfig }) {
   const left = Math.max(0, a.token_amount - a.tokens_used)
   const locked = a.topup_needed_nano > 0
   return (
-    <LayerCard>
+    <LayerCard className="rounded-2xl">
       <LayerCard.Primary className="flex h-full flex-col gap-3">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -25,7 +25,7 @@ function AllowanceCard({ a, cfg }: { a: FreeAllowance; cfg?: BillingConfig }) {
         </div>
         <ModelChips name={a.name} models={a.model_slugs} />
         {locked ? (
-          <div className="flex flex-col gap-3 rounded-lg border border-dashed border-kumo-line p-3">
+          <div className="flex flex-col gap-3 rounded-xl border border-dashed border-kumo-line p-3">
             <div className="flex items-start gap-2">
               <LockSimpleIcon size={18} className="mt-0.5 shrink-0 text-kumo-subtle" />
               <div className="min-w-0">
