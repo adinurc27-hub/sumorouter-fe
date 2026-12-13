@@ -101,8 +101,34 @@ must stay untouched.
   `https://gorouter.biz.id/api/webhooks/sumopod/live` (apex, direct to the
   backend). The GoRouter admin may display the console URL; both reach the same
   backend and payments credit normally.
-- Backend `PUBLIC_URL` still defaults to `http://localhost:3000`; ask Sumopod
-  to set `PUBLIC_URL=https://console.gorouter.biz.id` so fallbacks stay safe.
+- Site URL lives in the GoRouter admin under **Settings → Umum → URL web**
+  (currently `https://console.gorouter.biz.id`). It drives the Google redirect and
+  the webhook base; leaving it empty falls back to `http://localhost:3000`.
+- Sumopod's app **Public URL** field is a WhatsApp group link by design and cannot
+  be changed from the dashboard. It is unrelated to the app URL and custom domain
+  (ticket `#TKT-2772` confirmed this; no action pending).
+
+## Transactional email
+
+Email runs on the Sumopod **Email SMTP** service (`smtp.sumopod.com`, port 465,
+SSL) and is configured inside the GoRouter admin, not in the Sumopod app
+environment.
+
+1. Sumopod → **Email SMTP → Custom Domain**: add `gorouter.biz.id` and put the
+   listed records on the domain's DNS page — TXT `trx_ke._domainkey` (DKIM), TXT
+   `@` with `v=spf1 mx include:spf.kirim.email ~all`, TXT `@` with
+   `sumo-verification=…`, plus an optional TXT `_dmarc`
+   (`v=DMARC1; p=none; rua=mailto:…`). Click **Verify DNS settings**.
+2. Sumopod → **Email SMTP → Credentials**: create an SMTP credential. The password
+   is shown once; keep it in the password manager.
+3. Apex admin → **Settings → Email**: enable, provider **SMTP**, sender
+   `admin@gorouter.biz.id`, name `GoRouter`, host `smtp.sumopod.com`, port `465`,
+   security `SSL/TLS`, and the credential username/password. Save.
+4. Press **Kirim uji coba** to send a test, then check the password reset flow.
+
+The account includes 1,000 email credits. Signup confirmation, password reset, and
+billing templates are edited in the same panel. Recovery and rotation steps live
+in [`RUNBOOK.md`](./RUNBOOK.md).
 
 ## Admin login
 

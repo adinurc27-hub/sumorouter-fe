@@ -202,6 +202,36 @@ Whenever an endpoint, parameter, error code, or example model changes, update th
 console file, the landing data file, and the sample snippets. Then verify
 `https://www.gorouter.biz.id/docs` and `https://console.gorouter.biz.id/docs`.
 
+## Email
+
+Provider: **Sumopod Email SMTP** (`smtp.sumopod.com:465`, SSL/TLS). It is
+configured in the apex admin under **Settings → Email**; no email secret lives in
+this repository.
+
+DNS records on the domain's Sumopod DNS page:
+
+| Type | Name | Purpose |
+| --- | --- | --- |
+| TXT | `trx_ke._domainkey` | DKIM key issued by Sumopod |
+| TXT | `@` | `v=spf1 mx include:spf.kirim.email ~all` |
+| TXT | `@` | `sumo-verification=…` |
+| TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:…` |
+
+Sender address: `admin@gorouter.biz.id`. SMTP credentials are created in Sumopod
+→ Email SMTP → Credentials; the password is shown once, keep it in the password
+manager. The admin panel stores the password encrypted — leaving the password
+field blank on save keeps the stored value.
+
+When "password reset by email isn't available" appears, the mailer is disabled or
+the credentials are wrong. Check **Settings → Email**, press **Kirim uji coba**,
+then confirm `POST /api/auth/forgot-password` returns `200 {"ok":true}`. If email
+is down, reset passwords from Admin → Users.
+
+The account includes 1,000 email credits; top up from Sumopod → Email SMTP.
+
+To rotate the SMTP password: create a new credential in Sumopod, paste it into
+Settings → Email, save, send a test, then delete the old credential.
+
 ## Known limitations
 
 - **No Cloudflare Access on admin.** The zone is hosted at Sumopod, so Cloudflare
@@ -210,8 +240,12 @@ console file, the landing data file, and the sample snippets. Then verify
   still not be protected by Access. Admin protection today is email + password +
   2FA at the apex.
 - **Sessions are per origin.** A console login never unlocks `gorouter.biz.id/admin`.
-- **App Public URL is read-only.** Only Sumopod support can change it (ticket
-  `#TKT-2772`). Backend `PUBLIC_URL` also defaults to `http://localhost:3000`
-  until support sets it.
+- **Sumopod Public URL is a WhatsApp link.** The app's Public URL field is a
+  support WhatsApp group by design and cannot be changed from the dashboard; it
+  does not affect the app URL or the custom domain. Ticket `#TKT-2772` is
+  answered, nothing pending.
+- **Site URL lives in the admin.** Settings → Umum → URL web (currently
+  `https://console.gorouter.biz.id`) drives the Google redirect and the webhook
+  base; an empty value falls back to `http://localhost:3000`.
 - **Google sign-in returns to the console.** `site_url` points there, so use
   email + password + 2FA for admin work.
