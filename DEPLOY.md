@@ -100,3 +100,18 @@ must stay untouched.
   backend and payments credit normally.
 - Backend `PUBLIC_URL` still defaults to `http://localhost:3000`; ask Sumopod
   to set `PUBLIC_URL=https://console.gorouter.biz.id` so fallbacks stay safe.
+
+## Admin login
+
+The customer console does not include the admin console. Admins use the apex
+app instead:
+
+1. Open `https://gorouter.biz.id/admin`.
+2. Sign in with email + password and complete 2FA.
+3. The console shows an **Admin console** item for accounts with `is_admin`
+   (user menu), which opens the apex admin in a new tab.
+
+Do not use Google sign-in on the console as an admin: the OAuth return goes to
+the console, which has no admin routes. Google sign-in on the apex now also
+returns to the console because `site_url` points there. Email + password on the
+apex remains the reliable admin path.

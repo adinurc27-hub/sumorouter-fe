@@ -26,6 +26,7 @@ export const en: Messages = {
   'header.language': 'Language',
   'header.balance': 'Balance',
   'user.account': 'Account',
+  'user.admin': 'Admin console',
   'user.topUp': 'Add credits',
   'user.signOut': 'Sign out',
 

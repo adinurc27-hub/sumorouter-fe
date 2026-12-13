@@ -24,6 +24,7 @@ export const id = {
   'header.language': 'Bahasa',
   'header.balance': 'Saldo',
   'user.account': 'Akun',
+  'user.admin': 'Konsol admin',
   'user.topUp': 'Isi saldo',
   'user.signOut': 'Keluar',
 

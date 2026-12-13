@@ -15,6 +15,7 @@ import {
   ListIcon,
   MoonIcon,
   RocketLaunchIcon,
+  ShieldCheckIcon,
   SignOutIcon,
   SunIcon,
   TranslateIcon,
@@ -32,6 +33,9 @@ import { supportQuery } from '../lib/support'
 import { useColorMode } from '../lib/theme'
 import { Announcements } from './Announcements'
 import { Logo } from './ui'
+
+/** The admin console lives on the apex app; the customer console has no admin routes. */
+const ADMIN_URL = 'https://gorouter.biz.id/admin'
 
 function ThemeToggle() {
   const { isDark, toggle } = useColorMode()
@@ -104,6 +108,14 @@ function UserMenu() {
         <DropdownMenu.Item icon={UserCircleIcon} onClick={() => navigate('/settings')}>{t('settings.title')}</DropdownMenu.Item>
         <DropdownMenu.Item icon={WalletIcon} onClick={() => navigate('/billing')}>{t('user.topUp')}</DropdownMenu.Item>
         <DropdownMenu.Item icon={KeyIcon} onClick={() => navigate('/keys')}>{t('nav.apiKeys')}</DropdownMenu.Item>
+        {me.is_admin && (
+          <DropdownMenu.Item
+            icon={ShieldCheckIcon}
+            onClick={() => window.open(ADMIN_URL, '_blank', 'noopener,noreferrer')}
+          >
+            {t('user.admin')}
+          </DropdownMenu.Item>
+        )}
         <DropdownMenu.Separator />
         <DropdownMenu.Item
           icon={SignOutIcon}
