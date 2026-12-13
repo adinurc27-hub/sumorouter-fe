@@ -57,6 +57,7 @@ export const id = {
   'models.modeAll': 'Semua',
   'models.modeChat': 'Chat',
   'models.modeEmbedding': 'Embedding',
+  'models.modeDecision': 'Decision',
   'models.allProviders': 'Semua provider',
   'models.countShownLabel': 'model ditampilkan',
   'models.catalogBadge': 'Katalog lengkap',

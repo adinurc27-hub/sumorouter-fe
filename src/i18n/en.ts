@@ -59,6 +59,7 @@ export const en: Messages = {
   'models.modeAll': 'All',
   'models.modeChat': 'Chat',
   'models.modeEmbedding': 'Embedding',
+  'models.modeDecision': 'Decision',
   'models.allProviders': 'All providers',
   'models.countShownLabel': 'models shown',
   'models.catalogBadge': 'Full catalog',

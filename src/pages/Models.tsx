@@ -233,7 +233,7 @@ function ProviderLine({ m }: { m: PublicModel }) {
   const { t } = useI18n()
   const parts = [providerName(m.owned_by) || '—']
   if (m.mode && m.mode !== 'chat') {
-    parts.push(m.mode === 'embedding' ? t('cap.embedding').toLowerCase() : m.mode)
+    parts.push(m.mode === 'embedding' ? t('cap.embedding').toLowerCase() : m.mode === 'decision' ? t('cap.decision').toLowerCase() : m.mode)
   } else {
     if (m.supports_vision) parts.push(t('models.tagVision'))
     if (m.supports_reasoning) parts.push(t('models.tagReasoning'))
@@ -335,7 +335,7 @@ function ModelTable({ models, formatPrice, formatFlat }: { models: PublicModel[]
   )
 }
 
-type Mode = 'all' | 'chat' | 'embedding'
+type Mode = 'all' | 'chat' | 'embedding' | 'decision'
 
 /** The model catalog in the landing page's layout: filter card + table + mobile rows. */
 export function ModelList({ limit }: { limit?: number }) {
@@ -376,6 +376,7 @@ export function ModelList({ limit }: { limit?: number }) {
     { value: 'all', label: t('models.modeAll') },
     { value: 'chat', label: t('models.modeChat') },
     { value: 'embedding', label: t('models.modeEmbedding') },
+    { value: 'decision', label: t('models.modeDecision') },
   ]
 
   const matches = data
