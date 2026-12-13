@@ -241,10 +241,12 @@ Settings → Email, save, send a test, then delete the old credential.
 
 ### Deliverability
 
-Templates for signup confirmation and password reset are customized in Indonesian
-with a plain-text link fallback and a footer naming the site and its URL. Keep them
-that way: very short emails containing a single link are what phishing looks like,
-so extra context and a branded footer help filters.
+All email templates (auth, security, billing, support) are customized in
+Indonesian with a plain-text link fallback and a footer naming the site and its
+URL. Keep them that way: very short emails containing a single link are what
+phishing looks like, so extra context and a branded footer help filters. Use
+**Kirim uji coba ke saya** inside a template to send it to your own address
+before changing anything that affects customers.
 
 Gmail decides spam placement mainly from sender reputation, and `gorouter.biz.id`
 is a new sending domain. Expect a warm-up period even when authentication passes.
