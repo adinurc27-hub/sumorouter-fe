@@ -55,7 +55,7 @@ export const en: Messages = {
 
   // models
   'models.title': 'Model catalog',
-  'models.subtitle': 'Pick what fits the job: fast and inexpensive for everyday chat, or the strongest reasoning models for hard tasks. Prices are per 1M tokens.',
+  'models.subtitle': 'Pick what fits the job: chat for conversations, embedding for search and RAG, or decision models for classification and routing. Prices are per 1M tokens.',
   'models.modeAll': 'All',
   'models.modeChat': 'Chat',
   'models.modeEmbedding': 'Embedding',

@@ -53,7 +53,7 @@ export const id = {
 
   // models
   'models.title': 'Katalog model',
-  'models.subtitle': 'Pilih model sesuai kebutuhan: cepat dan murah untuk chat sehari-hari, atau model reasoning terkuat untuk tugas kompleks. Harga per 1 juta token.',
+  'models.subtitle': 'Pilih model sesuai kebutuhan: chat untuk percakapan, embedding untuk pencarian dan RAG, atau decision untuk klasifikasi dan routing. Harga per 1 juta token.',
   'models.modeAll': 'Semua',
   'models.modeChat': 'Chat',
   'models.modeEmbedding': 'Embedding',
