@@ -25,6 +25,9 @@ export const id = {
   'header.balance': 'Saldo',
   'user.account': 'Akun',
   'user.admin': 'Konsol admin',
+  'adminNotice.title': 'Akun admin terdeteksi',
+  'adminNotice.desc': 'Console ini untuk customer. Untuk membuka admin, login dengan email + password di gorouter.biz.id/admin. Jangan gunakan Google di halaman login apex.',
+  'adminNotice.cta': 'Buka konsol admin',
   'user.topUp': 'Isi saldo',
   'user.signOut': 'Keluar',
 

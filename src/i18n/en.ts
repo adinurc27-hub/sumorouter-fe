@@ -27,6 +27,9 @@ export const en: Messages = {
   'header.balance': 'Balance',
   'user.account': 'Account',
   'user.admin': 'Admin console',
+  'adminNotice.title': 'Admin account detected',
+  'adminNotice.desc': 'This console is for customers. To open the admin console, sign in with email + password at gorouter.biz.id/admin. Do not use Google on the apex login page.',
+  'adminNotice.cta': 'Open admin console',
   'user.topUp': 'Add credits',
   'user.signOut': 'Sign out',
 

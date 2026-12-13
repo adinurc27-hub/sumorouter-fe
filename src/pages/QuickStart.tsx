@@ -264,6 +264,21 @@ export default function QuickStart() {
         description={t('qs.subtitle')}
       />
 
+      {me?.is_admin && (
+        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-brand/20 bg-brand-soft p-4 sm:flex-row sm:items-center">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-kumo-base/70 text-brand-strong">
+            <ShieldCheckIcon size={18} weight="fill" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="text-sm font-semibold text-kumo-strong">{t('adminNotice.title')}</div>
+            <p className="mt-0.5 text-xs leading-relaxed text-kumo-subtle">{t('adminNotice.desc')}</p>
+          </div>
+          <LinkButton href="https://gorouter.biz.id/admin" external size="sm" className="shrink-0">
+            {t('adminNotice.cta')}
+          </LinkButton>
+        </div>
+      )}
+
       {/* Progress through the three setup steps. */}
       <LayerCard className="mb-8 rounded-2xl">
         <LayerCard.Primary className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
