@@ -158,13 +158,13 @@ function RequestLogs({ query, rate }: { query: string; rate?: number }) {
               <table className="w-full text-sm">
                 <thead className="border-b border-kumo-hairline">
                   <tr>
-                    <th className={th}>{t('col.time')}</th>
-                    <th className={th}>{t('col.model')}</th>
-                    <th className={th}>{t('col.key')}</th>
-                    <th className={th}>{t('col.tokens')}</th>
-                    <th className={`${th} text-right`}>{t('pg.statTps')}</th>
-                    <th className={`${th} text-right`}>{t('col.cost')}</th>
-                    <th className={th}>{t('col.status')}</th>
+                    <th scope="col" className={th}>{t('col.time')}</th>
+                    <th scope="col" className={th}>{t('col.model')}</th>
+                    <th scope="col" className={th}>{t('col.key')}</th>
+                    <th scope="col" className={th}>{t('col.tokens')}</th>
+                    <th scope="col" className={`${th} text-right`}>{t('pg.statTps')}</th>
+                    <th scope="col" className={`${th} text-right`}>{t('col.cost')}</th>
+                    <th scope="col" className={th}>{t('col.status')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-kumo-hairline">

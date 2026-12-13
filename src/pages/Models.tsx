@@ -259,11 +259,11 @@ function ModelTable({ models, formatPrice, formatFlat }: { models: PublicModel[]
         <table className="w-full min-w-[560px] table-fixed border-collapse text-left">
           <thead>
             <tr className="border-b border-kumo-line bg-kumo-elevated text-[11px] uppercase tracking-wider text-kumo-subtle">
-              <th className="w-[38%] px-3 py-3 font-semibold sm:px-4">{t('col.model')}</th>
-              <th className="w-[13%] px-3 py-3 font-semibold sm:px-4">{t('models.context')}</th>
-              <th className="w-[16%] px-3 py-3 font-semibold sm:px-4">{t('models.input')}</th>
-              <th className="w-[16%] px-3 py-3 font-semibold sm:px-4">{t('models.output')}</th>
-              <th className="w-[17%] px-3 py-3 font-semibold sm:px-4">{t('models.cache')}</th>
+              <th scope="col" className="w-[38%] px-3 py-3 font-semibold sm:px-4">{t('col.model')}</th>
+              <th scope="col" className="w-[13%] px-3 py-3 font-semibold sm:px-4">{t('models.context')}</th>
+              <th scope="col" className="w-[16%] px-3 py-3 font-semibold sm:px-4">{t('models.input')}</th>
+              <th scope="col" className="w-[16%] px-3 py-3 font-semibold sm:px-4">{t('models.output')}</th>
+              <th scope="col" className="w-[17%] px-3 py-3 font-semibold sm:px-4">{t('models.cache')}</th>
             </tr>
           </thead>
           <tbody>
