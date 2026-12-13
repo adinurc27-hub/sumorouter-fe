@@ -111,6 +111,10 @@ app instead:
 3. The console shows an **Admin console** item for accounts with `is_admin`
    (user menu), which opens the apex admin in a new tab.
 
+Verified end to end on 2026-12-13 with an `is_admin` account: apex login with
+email + password + 2FA reaches `/admin`. Sessions are per origin, so a console
+login never unlocks the apex admin by itself.
+
 Do not use Google sign-in on the console as an admin: the OAuth return goes to
 the console, which has no admin routes. Google sign-in on the apex now also
 returns to the console because `site_url` points there. Email + password on the
