@@ -160,9 +160,9 @@ function NextCard({ href, icon, title, desc }: { href: string; icon: ReactNode; 
   return (
     <Link
       to={href}
-      className="group flex items-start gap-3 rounded-xl border border-kumo-line bg-kumo-base p-4 transition hover:border-kumo-brand/40 hover:bg-kumo-tint/40"
+      className="group flex items-start gap-3 rounded-2xl border border-kumo-line bg-kumo-base p-4 transition hover:border-brand/40 hover:bg-kumo-tint/40"
     >
-      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-kumo-tint text-kumo-strong">{icon}</span>
+      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand-strong">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1 font-medium text-kumo-strong">
           {title}
@@ -280,7 +280,7 @@ export default function QuickStart() {
       )}
 
       {/* Progress through the three setup steps. */}
-      <LayerCard className="mb-8 rounded-2xl">
+      <LayerCard className="mb-8 rounded-2xl border border-brand/20 bg-gradient-to-br from-brand-soft via-kumo-base to-kumo-base">
         <LayerCard.Primary className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0 flex-1">
             <Meter label={t(allDone ? 'qs.allDone' : 'qs.progress')} value={doneCount} max={3} customValue={`${doneCount}/3`} showValue />

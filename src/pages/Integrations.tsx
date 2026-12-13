@@ -613,7 +613,7 @@ export default function Integrations() {
       <PageHeader title={t('nav.integrations')} description={t('int.subtitle', { site: ctx.site })} />
 
       {/* Shared inputs: every guide below is filled in from these. */}
-      <LayerCard className="mb-6">
+      <LayerCard className="mb-6 rounded-2xl border border-brand/15">
         <LayerCard.Primary className="grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-end">
           <div className="space-y-1.5">
             <Input
@@ -672,8 +672,7 @@ export default function Integrations() {
         </div>
 
         {/* Guide */}
-        <LayerCard>
-          <LayerCard.Primary className="space-y-5">
+        <LayerCard className="rounded-2xl"><LayerCard.Primary className="space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex min-w-0 items-start gap-3">
                 <Logo id={active.id} size="lg" />
@@ -716,7 +715,7 @@ export default function Integrations() {
             </ol>
 
             {active.note && (
-              <div className="flex gap-2 rounded-lg border border-kumo-hairline bg-kumo-recessed/40 p-3 text-sm text-kumo-subtle">
+              <div className="flex gap-2 rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-sm text-kumo-subtle">
                 <WarningIcon size={16} className="mt-0.5 shrink-0" />
                 {t(active.note)}
               </div>

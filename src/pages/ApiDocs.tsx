@@ -232,7 +232,7 @@ export default function ApiDocs() {
 
         <Section id="auth" title={t('docs.auth')}>
           <Text variant="secondary">{t('docs.authDesc')}</Text>
-          <LayerCard>
+          <LayerCard className="rounded-2xl">
             <LayerCard.Primary className="space-y-2 text-sm">
               <div className="flex flex-wrap items-center gap-2"><span className="text-kumo-subtle">{t('docs.baseUrl')}</span><code className="font-mono text-kumo-strong">{base}</code></div>
               <div className="flex flex-wrap items-center gap-2"><span className="text-kumo-subtle">{t('docs.headers')}</span><code className="font-mono text-kumo-strong">Authorization: Bearer sk-…</code><span className="text-kumo-subtle">·</span><code className="font-mono text-kumo-strong">x-api-key: sk-…</code></div>
@@ -242,7 +242,7 @@ export default function ApiDocs() {
         </Section>
 
         <Section id="errors" title={t('docs.errors')}>
-          <LayerCard>
+          <LayerCard className="rounded-2xl">
             <LayerCard.Primary className="divide-y divide-kumo-hairline p-0">
               {ERRORS.map(([code, desc]) => (
                 <div key={code} className="flex gap-4 px-4 py-2.5 text-sm">
@@ -263,7 +263,7 @@ export default function ApiDocs() {
             </div>
             <Text variant="secondary">{e.summary}</Text>
             {e.fields && (
-              <LayerCard>
+              <LayerCard className="rounded-2xl">
                 <LayerCard.Primary className="divide-y divide-kumo-hairline p-0">
                   {e.fields.map((f) => (
                     <div key={f.name} className="grid gap-1 px-4 py-2.5 text-sm sm:grid-cols-[14rem_1fr] sm:gap-4">
