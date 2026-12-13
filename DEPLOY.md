@@ -7,6 +7,9 @@ orange accent, filter card, provider logos, and table layout.
 The admin console is **not** part of this repository. Admin stays at
 `https://gorouter.biz.id/admin`.
 
+Day-two operations — deploy, rollback, backup inventory, upstream sync, incident
+triage — live in [`RUNBOOK.md`](./RUNBOOK.md).
+
 ## What changed
 
 - Landing palette and Inter font (`src/index.css`, `index.html`).
