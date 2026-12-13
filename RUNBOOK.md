@@ -216,6 +216,13 @@ DNS records on the domain's Sumopod DNS page:
 | TXT | `@` | `v=spf1 mx include:spf.kirim.email ~all` |
 | TXT | `@` | `sumo-verification=…` |
 | TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:…` |
+| TXT | `@` | `google-site-verification=…` for Google Postmaster Tools |
+
+Google Postmaster Tools owns its verification record. Add the domain at
+postmaster.google.com, copy the `google-site-verification` TXT value here, then
+press **Verify** in Postmaster. There is no confirmation email — verification is
+purely DNS. Health and reputation charts stay at "not enough data" until traffic
+to Gmail builds up.
 
 Sender address: `admin@gorouter.biz.id`. SMTP credentials are created in Sumopod
 → Email SMTP → Credentials; the password is shown once, keep it in the password
