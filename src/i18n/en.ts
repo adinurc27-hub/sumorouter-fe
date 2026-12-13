@@ -486,6 +486,8 @@ export const en: Messages = {
   'credits.amountPlaceholder': 'Enter amount',
   'credits.noRefund': 'Credits cannot be refunded or withdrawn once added to your account.',
   'credits.balanceCard': 'Credit balance',
+  'credits.topupsDone': '{n} top-ups completed',
+  'credits.pendingShort': 'Awaiting payment',
   'credits.rateLine': 'Rate {rate} per 1 USD',
   'credits.redirectNote': 'The payment page opens in a new tab.',
   'credits.range': 'Minimum {min}, maximum {max}',
