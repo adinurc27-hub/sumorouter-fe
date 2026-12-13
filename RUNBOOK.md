@@ -197,6 +197,7 @@ The API reference exists in two places and both must change together:
 | Console (logged-in) | `src/pages/ApiDocs.tsx` — `ENDPOINTS`, `ERRORS` |
 | Landing (public, indexed) | `D:\TNA\landing\src\data\apiDocs.ts` — ID + EN copy |
 | Landing quick start samples | `D:\TNA\landing\src\data\quickStart.ts` |
+| Landing curated catalog | `D:\TNA\landing\src\data\models.json`, refreshed with `scripts/sync-decision-models.mjs` |
 
 Whenever an endpoint, parameter, error code, or example model changes, update the
 console file, the landing data file, and the sample snippets. Then verify
