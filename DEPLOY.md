@@ -82,3 +82,21 @@ The gateway sends customers back to the console after a top-up. Two layers:
 
 The tokoAI Managed Payment project is unrelated to GoRouter; its redirect URLs
 must stay untouched.
+
+## Accounts and operations
+
+- Sumopod **Domains** and **Apps (Services)**: `adinurc27@gmail.com`.
+- Sumopod **Managed Payment**: `cahyonuradi22@gmail.com`, project **GoRuter**.
+  Do not change the unrelated **tokoAI** project.
+- Cloudflare (Pages, custom domains, headers, Worker cleanup): project
+  `gorouter-console`.
+- Cloudflare Pages environment variables (Production **and** Preview):
+  `BACKEND_URL=https://gorouter.biz.id`.
+- The failed Worker named `gorouter-console` was deleted; only the Pages
+  project remains.
+- Sumopod payment webhook points at
+  `https://gorouter.biz.id/api/webhooks/sumopod/live` (apex, direct to the
+  backend). The GoRouter admin may display the console URL; both reach the same
+  backend and payments credit normally.
+- Backend `PUBLIC_URL` still defaults to `http://localhost:3000`; ask Sumopod
+  to set `PUBLIC_URL=https://console.gorouter.biz.id` so fallbacks stay safe.
