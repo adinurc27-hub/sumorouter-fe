@@ -188,6 +188,20 @@ the apex and that the apex `/v1/models` responds.
   `index.html`. It is not enabled yet because the console is private (`noindex`)
   and the value is limited.
 
+## Docs sync
+
+The API reference exists in two places and both must change together:
+
+| Where | File |
+| --- | --- |
+| Console (logged-in) | `src/pages/ApiDocs.tsx` — `ENDPOINTS`, `ERRORS` |
+| Landing (public, indexed) | `D:\TNA\landing\src\data\apiDocs.ts` — ID + EN copy |
+| Landing quick start samples | `D:\TNA\landing\src\data\quickStart.ts` |
+
+Whenever an endpoint, parameter, error code, or example model changes, update the
+console file, the landing data file, and the sample snippets. Then verify
+`https://www.gorouter.biz.id/docs` and `https://console.gorouter.biz.id/docs`.
+
 ## Known limitations
 
 - **No Cloudflare Access on admin.** The zone is hosted at Sumopod, so Cloudflare
