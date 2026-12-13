@@ -14,13 +14,13 @@ import {
   WalletIcon,
   type Icon,
 } from '@phosphor-icons/react'
-import { useQuery } from '@tanstack/react-query'
-import { useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { CodeSample, useApiBase } from '../components/CodeSample'
-import { PageHeader } from '../components/ui'
+import { PageHeader, useToast } from '../components/ui'
 import { useI18n, type MessageKey } from '../i18n'
-import { api, billingConfigQuery, type KeyPage, type LogPage } from '../lib/api'
+import { api, billingConfigQuery, type KeyPage, type LogPage, type TopupPage } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useBranding } from '../lib/branding'
 import { formatBalance, formatIdr, formatMinor, formatPricePerM, formatUsdCents, isIdr } from '../lib/format'
@@ -178,6 +178,9 @@ export default function QuickStart() {
   const { t } = useI18n()
   const { me } = useAuth()
   const { site_name } = useBranding()
+  const navigate = useNavigate()
+  const qc = useQueryClient()
+  const toast = useToast()
   const { data: cfg } = useQuery(billingConfigQuery)
   // Only the count is needed here.
   const { data: keyPage } = useQuery({ queryKey: ['keys', 'count'], queryFn: () => api<KeyPage>('/keys?limit=1') })
@@ -186,6 +189,58 @@ export default function QuickStart() {
   const { data: models = [] } = useModels()
   const [lang, setLang] = useState<Lang>('python')
   const [pickedModel, setPickedModel] = useState<string | null>(null)
+
+  // A top-up opens the gateway in a new tab and comes back to Quick Start.
+  // Poll the order while the tab it was started from is still known, then send
+  // the customer to Billing with a success banner.
+  useEffect(() => {
+    let cancelled = false
+    let timer: number | undefined
+    let tries = 0
+    const raw = localStorage.getItem('sumorouter.topup.pending')
+    if (!raw) return
+
+    let pending: { order_id?: string; at?: number }
+    try {
+      pending = JSON.parse(raw)
+    } catch {
+      localStorage.removeItem('sumorouter.topup.pending')
+      return
+    }
+    if (!pending.order_id || !pending.at || Date.now() - pending.at > 60 * 60 * 1000) {
+      localStorage.removeItem('sumorouter.topup.pending')
+      return
+    }
+
+    const check = async () => {
+      try {
+        const page = await api<TopupPage>('/billing/topups?limit=10&offset=0')
+        if (cancelled) return
+        const item = page.items.find((x) => x.order_id === pending.order_id)
+        if (item?.status === 'completed') {
+          localStorage.removeItem('sumorouter.topup.pending')
+          qc.invalidateQueries({ queryKey: ['me'] })
+          qc.invalidateQueries({ queryKey: ['topups'] })
+          qc.invalidateQueries({ queryKey: ['transactions'] })
+          toast.success(t('credits.paidTitle'), t('credits.paidDesc'))
+          navigate('/billing?status=success', { replace: true })
+          return
+        }
+        if (item && (item.status === 'failed' || item.status === 'expired')) {
+          localStorage.removeItem('sumorouter.topup.pending')
+          return
+        }
+        if (tries++ < 5) timer = window.setTimeout(check, 4000)
+      } catch {
+        if (tries++ < 3) timer = window.setTimeout(check, 4000)
+      }
+    }
+    check()
+    return () => {
+      cancelled = true
+      if (timer) window.clearTimeout(timer)
+    }
+  }, [navigate, qc, toast, t])
 
   const balance = me?.balance_nano ?? 0
   const hasCredit = balance > 0

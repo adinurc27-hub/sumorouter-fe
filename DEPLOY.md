@@ -57,3 +57,28 @@ through the proxy without those changes.
 
 Keep `gorouter.biz.id` deployed and revert `PUBLIC_URL` to it if anything in the
 auth or payment flow breaks. The console can stay up as a catalog preview.
+
+## Hardening
+
+- `public/_headers` sends `X-Robots-Tag: noindex, nofollow` for the whole
+  dashboard and adds HSTS, frame protection and a CSP that allows the Google
+  font files, Shiki inline styles and same-origin API calls.
+- `index.html` also carries `<meta name="robots" content="noindex, nofollow">`
+  as a fallback.
+- `public/robots.txt` allows crawling so the noindex header is seen; do not
+  switch it to `Disallow`, which can leave URLs indexed without content.
+- The marketing/SEO surface stays on `www.gorouter.biz.id`.
+
+## Payment return
+
+The gateway sends customers back to the console after a top-up. Two layers:
+
+1. Sumopod Managed Payment -> GoRuter project -> Settings -> Redirect URLs:
+   - Success: `https://console.gorouter.biz.id/billing?status=success`
+   - Cancel: `https://console.gorouter.biz.id/billing?status=cancel`
+2. If the backend returns to `/quickstart` instead, Quick Start stores the
+   pending order in `localStorage` before opening the gateway, polls
+   `/api/billing/topups`, then redirects to Billing with the success banner.
+
+The tokoAI Managed Payment project is unrelated to GoRouter; its redirect URLs
+must stay untouched.
