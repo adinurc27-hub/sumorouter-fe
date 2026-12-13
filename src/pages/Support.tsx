@@ -21,7 +21,7 @@ import { supportQuery, whatsappLink } from '../lib/support'
 
 function ContactCard({ icon, title, value, href, action }: { icon: ReactNode; title: string; value: string; href: string; action: string }) {
   return (
-    <LayerCard>
+    <LayerCard className="rounded-2xl">
       <LayerCard.Primary className="flex-row items-center gap-3 px-3 py-2.5">
         <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-kumo-tint text-kumo-strong">{icon}</span>
         <div className="min-w-0 flex-1 leading-tight">

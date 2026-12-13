@@ -174,7 +174,7 @@ function ActiveCard({ p }: { p: UserPackage }) {
   const { t } = useI18n()
   // Laid out like a free token package card, so both read the same.
   return (
-    <LayerCard>
+    <LayerCard className="rounded-2xl">
       <LayerCard.Primary className="flex h-full flex-col gap-3">
         <div className="flex items-start justify-between gap-3">
           <Text bold>{p.name}</Text>
@@ -199,7 +199,7 @@ function ActiveCard({ p }: { p: UserPackage }) {
 function CatalogCard({ p, cfg }: { p: Package; cfg: BillingConfig | undefined }) {
   const { t } = useI18n()
   return (
-    <LayerCard>
+    <LayerCard className="rounded-2xl">
       <LayerCard.Primary className="flex h-full flex-col gap-3">
         <div className="space-y-1">
           <Text bold>{p.name}</Text>
