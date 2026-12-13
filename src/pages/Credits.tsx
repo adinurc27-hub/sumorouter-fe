@@ -1,7 +1,8 @@
 import { Badge, Banner, Button, Dialog, Empty, Input, LayerCard, LinkButton, Pagination, Table, Tabs, Text } from '@cloudflare/kumo'
-import { ArrowSquareOutIcon, ClockIcon, DownloadSimpleIcon, PlusIcon, ProhibitIcon, QrCodeIcon, ReceiptIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
+import { ArrowSquareOutIcon, CheckCircleIcon, ClockIcon, DownloadSimpleIcon, PlusIcon, ProhibitIcon, QrCodeIcon, ReceiptIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { DIALOG_FIT, ErrorBanner, PageHeader, Panel, StatusBadge, useToast } from '../components/ui'
 import { LowBalanceAlertButton } from '../components/LowBalanceAlert'
 import { RedeemDialog } from '../components/RedeemDialog'
@@ -129,6 +130,11 @@ export function TopUpDialog({ cfg, nano, small, label }: {
         ...(chosen ? { method: chosen.method, pay_currency: chosen.pay_currency, provider: chosen.provider } : {}),
       }),
     onSuccess: (topup) => {
+      try {
+        localStorage.setItem('sumorouter.topup.pending', JSON.stringify({ order_id: topup.order_id, at: Date.now() }))
+      } catch {
+        // Private mode: Billing still polls while it is open.
+      }
       qc.invalidateQueries({ queryKey: ['topups'] })
       if (topup.payment_link_url) window.open(topup.payment_link_url, '_blank', 'noopener')
       setOpen(false)
@@ -333,6 +339,8 @@ export default function Credits() {
   const toast = useToast()
   const { t } = useI18n()
   const { me } = useAuth()
+  const [params] = useSearchParams()
+  const paid = params.get('status') === 'success'
   const idr = isIdr()
   const { data: cfg } = useQuery(billingConfigQuery)
   const invoice = useInvoice()
@@ -363,6 +371,14 @@ export default function Credits() {
 
   const pending = data?.pending ?? undefined
   const balance = me?.balance_nano ?? 0
+
+  // Landed from the payment gateway: refresh the balance and the lists.
+  useEffect(() => {
+    if (!paid) return
+    qc.invalidateQueries({ queryKey: ['me'] })
+    qc.invalidateQueries({ queryKey: ['topups'] })
+    qc.invalidateQueries({ queryKey: ['transactions'] })
+  }, [paid, qc])
 
   // A cancelled top-up is marked expired; paying its link afterwards still credits it.
   const cancel = useMutation({
@@ -402,6 +418,15 @@ export default function Credits() {
       />
 
       <div className="space-y-6">
+        {paid && (
+          <div className="flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-300">
+            <CheckCircleIcon size={18} weight="fill" className="mt-0.5 shrink-0" />
+            <div>
+              <div className="font-semibold">{t('credits.paidTitle')}</div>
+              <div className="mt-0.5 text-xs leading-relaxed opacity-90">{t('credits.paidDesc')}</div>
+            </div>
+          </div>
+        )}
         <LayerCard className="rounded-2xl"><LayerCard.Primary className="flex flex-row flex-wrap items-end justify-between gap-4">
             <div className="space-y-1">
               <Text variant="secondary" size="sm">{t('credits.balanceCard')}</Text>
