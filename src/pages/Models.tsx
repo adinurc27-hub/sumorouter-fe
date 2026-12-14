@@ -8,7 +8,7 @@ import { PageHeader } from '../components/ui'
 import { useI18n } from '../i18n'
 import { api, billingConfigQuery, type DiscountField, type MyModelDiscount, type PublicModel } from '../lib/api'
 import { useAuth } from '../lib/auth'
-import { formatFlatPriceAs, formatNumber, formatPricePerMAs, type Currency } from '../lib/format'
+import { formatContext, formatDecimal, formatFlatPriceAs, formatNumber, formatPricePerMAs, type Currency } from '../lib/format'
 import { providerKey, providerName } from '../lib/providerLogo'
 
 type PriceFormat = (nano: number) => string
@@ -93,7 +93,7 @@ function YourDiscountTag({ pct }: { pct: number }) {
       title={t('models.yourDiscount')}
       className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-emerald-500/10 px-1.5 py-px font-sans text-[10px] font-semibold text-emerald-700 dark:text-emerald-300"
     >
-      <SealPercentIcon weight="fill" size={10} />−{formatNumber(pct)}%
+      <SealPercentIcon weight="fill" size={10} />−{formatDecimal(pct)}%
     </span>
   )
 }
@@ -155,14 +155,6 @@ function cacheWrite(m: PublicModel): { peak: number; offpeak: number | null; lon
   return { peak, offpeak: offpeak === peak ? null : offpeak, long: long === peak ? null : long }
 }
 
-/** 100000 → "100K", 1000000 → "1M". */
-const shortTokens = (n: number) =>
-  n >= 1_000_000 && n % 100_000 === 0 ? `${n / 1_000_000}M` : n >= 1_000 && n % 100 === 0 ? `${n / 1_000}K` : formatNumber(n)
-
-/** What the price is right now (off-peak when it applies), for sorting. */
-
-/** Stripped `/M`: the table header already says prices are per 1M tokens. */
-
 /** A price (peak and off-peak when they differ, with the discount label), or a green "Free". */
 function Price({ m, field, align, formatPrice }: { m: PublicModel; field: DiscountField; align?: 'left' | 'right'; formatPrice: PriceFormat }) {
   const { t } = useI18n()
@@ -182,13 +174,13 @@ function Price({ m, field, align, formatPrice }: { m: PublicModel; field: Discou
   ) : tiered
   const long = longPrice(m, field)
   if (long == null || m.long_context_threshold == null) return price
-  const tokens = shortTokens(m.long_context_threshold)
+  const tokens = formatContext(m.long_context_threshold)
   return (
     <span className={`inline-flex flex-col leading-snug ${align === 'right' ? 'items-end' : 'items-start'}`}>
       {price}
       <span
         className={`mt-0.5 flex flex-col text-kumo-subtle ${align === 'right' ? 'items-end' : 'items-start'}`}
-        title={t('models.longHint', { tokens: formatNumber(m.long_context_threshold) })}
+        title={t('models.longHint', { tokens: formatContext(m.long_context_threshold) })}
       >
         <span className="font-sans text-[10px] whitespace-nowrap">{t('models.longPrice', { tokens })}</span>
         <span className="whitespace-nowrap">{formatPrice(long)}</span>
@@ -209,7 +201,7 @@ function CacheWriteLine({ m, formatPrice }: { m: PublicModel; formatPrice: Price
       </span>
       {w.long != null && m.long_context_threshold != null && (
         <span className="text-kumo-subtle">
-          · {t('models.longPrice', { tokens: shortTokens(m.long_context_threshold) })}{' '}
+          · {t('models.longPrice', { tokens: formatContext(m.long_context_threshold) })}{' '}
           <span className="font-mono">{formatPrice(w.long)}</span>
         </span>
       )}
@@ -280,7 +272,7 @@ function ModelTable({ models, formatPrice, formatFlat }: { models: PublicModel[]
                   </div>
                 </td>
                 <td className="px-3 py-3 text-sm text-kumo-subtle sm:px-4">
-                  {m.context_length > 0 ? formatNumber(m.context_length) : '—'}
+                  {m.context_length > 0 ? formatContext(m.context_length) : '—'}
                 </td>
                 <td className="px-3 py-3 text-sm font-medium text-kumo-default sm:px-4">
                   <Price m={m} field="input" formatPrice={formatPrice} />
@@ -323,7 +315,7 @@ function ModelTable({ models, formatPrice, formatFlat }: { models: PublicModel[]
               </div>
               <div>
                 <div className="text-kumo-subtle">{t('models.context')}</div>
-                <div className="text-kumo-default">{m.context_length > 0 ? formatNumber(m.context_length) : '—'}</div>
+                <div className="text-kumo-default">{m.context_length > 0 ? formatContext(m.context_length) : '—'}</div>
               </div>
             </div>
             <CacheWriteLine m={m} formatPrice={formatPrice} />
@@ -360,7 +352,7 @@ export function ModelList({ limit }: { limit?: number }) {
     }
   }
   const convert = (nano: number) => (currency === base ? nano : currency === 'usd' ? nano / rate : nano * rate)
-  const formatPrice = (nano: number) => formatPricePerMAs(currency, convert(nano)).replace(/\/M$/, '')
+  const formatPrice = (nano: number) => formatPricePerMAs(currency, convert(nano))
   const formatFlat = (nano: number) => formatFlatPriceAs(currency, convert(nano))
 
   const providerNames = useMemo(() => {

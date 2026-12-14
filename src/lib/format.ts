@@ -48,33 +48,48 @@ export const usdToNano = (usd: number) => Math.round(usd * NANO)
 /** An upstream cost (always nano-USD) in the deployment currency, to compare it with a sell price. */
 export const costToCredit = (nanoUsd: number) => (active === 'idr' && refRate > 0 ? nanoUsd * refRate : nanoUsd)
 
-function rupiah(value: number, digits: number) {
-  const n = new Intl.NumberFormat(getLocale(), { maximumFractionDigits: digits }).format(Math.abs(value))
-  return `${value < 0 ? '-' : ''}Rp ${n}`
-}
-
 type Style = 'balance' | 'precise'
 
-function formatIn(currency: Currency, nano: number, style: Style, digits = 2) {
-  const v = nano / NANO
-  const abs = Math.abs(v)
-  if (currency === 'idr') {
-    // Balances are whole rupiah; request costs are often below Rp 1.
-    if (style === 'precise') return rupiah(v, abs < 1 ? 6 : abs < 1000 ? 4 : 2)
-    return rupiah(v, abs > 0 && abs < 1 ? 4 : abs < 1000 ? 2 : 0)
-  }
-  if (style === 'precise') return `$${v.toFixed(abs < 1 ? 6 : 4)}`
-  // Tiny per-request costs need more precision than balances.
-  return `$${v.toFixed(abs > 0 && abs < 0.01 ? 6 : digits)}`
+function roundTo(value: number, digits: number) {
+  const factor = 10 ** digits
+  return Math.sign(value) * (Math.round((Math.abs(value) + Number.EPSILON) * factor) / factor)
+}
+
+function decimalsFor(value: number) {
+  const abs = Math.abs(value)
+  if (!abs) return 0
+  if (abs >= 0.01) return 2
+  return Math.min(10, Math.max(2, Math.ceil(-Math.log10(abs)) + 1))
+}
+
+function formatDecimalWith(value: number, digits: number) {
+  return new Intl.NumberFormat(getLocale(), { maximumFractionDigits: digits }).format(roundTo(value, digits))
+}
+
+/** Up to two decimals, trailing zeros dropped; tiny amounts keep enough digits to stay readable. */
+export function formatDecimal(value: number) {
+  if (!Number.isFinite(value)) return '—'
+  if (value === 0) return '0'
+  return formatDecimalWith(value, decimalsFor(value))
+}
+
+function money(currency: Currency, value: number) {
+  const sign = value < 0 ? '-' : ''
+  const symbol = currency === 'idr' ? 'Rp ' : '$'
+  return `${sign}${symbol}${formatDecimal(Math.abs(value))}`
+}
+
+function formatIn(currency: Currency, nano: number, _style: Style, _digits = 2) {
+  return money(currency, nano / NANO)
 }
 
 /** A credit amount in the deployment currency. */
 export const formatUsd = (nano: number, digits = 2) => formatIn(active, nano, 'balance', digits)
 
-/** An account balance: 4 decimals, so e.g. $0.9973 doesn't read as $1.00 next to a $1.00 price. */
-export const formatBalance = (nano: number) => formatUsd(nano, 4)
+/** An account balance: up to two decimals, like every other amount. */
+export const formatBalance = (nano: number) => formatUsd(nano, 2)
 
-/** Per-request costs: full precision for small amounts so tiny charges stay readable. */
+/** Per-request costs: up to two decimals; tiny amounts keep enough digits to stay readable. */
 export const formatUsdPrecise = (nano: number) => formatIn(active, nano, 'precise')
 
 /** Always dollars: upstream costs and the upstream balance stay in USD in every mode. */
@@ -82,22 +97,16 @@ export const formatUsdFixed = (nano: number) => formatIn('usd', nano, 'precise')
 
 /** A flat price (e.g. a minimum charge per request): trailing zeros trimmed, like the per-1M prices. */
 export function formatFlatPriceAs(currency: Currency, nano: number) {
-  const v = nano / NANO
-  if (currency === 'idr') return rupiah(v, Math.abs(v) < 1 ? 4 : 2)
-  const [int, dec = ''] = v.toFixed(6).replace(/0+$/, '').split('.')
-  return `$${int}.${dec.padEnd(2, '0')}`
+  return money(currency, nano / NANO)
 }
 
 export const formatFlatPrice = (nano: number) => formatFlatPriceAs(active, nano)
 
 function perM(currency: Currency, nano: number) {
-  const v = nano / NANO
-  if (currency === 'idr') return `${rupiah(v, Math.abs(v) < 1 ? 4 : 2)}/M`
-  const [int, dec = ''] = v.toFixed(4).replace(/0+$/, '').split('.')
-  return `$${int}.${dec.padEnd(2, '0')}/M`
+  return `${money(currency, nano / NANO)}/M`
 }
 
-/** Model prices are stored per 1M tokens. Two decimals, more for sub-cent prices ($0.003/M, not $0.00/M). */
+/** Model prices are stored per 1M tokens. Up to two decimals, trailing zeros dropped; sub-cent prices keep enough digits. */
 export const formatPricePerM = (nano: number) => perM(active, nano)
 
 /** An amount or a price in a named currency: the conversion preview shows both sides. */
@@ -108,8 +117,7 @@ export const formatPricePerMAs = perM
 export const formatCostPerM = (nano: number) => perM('usd', nano)
 
 /** Axis and tooltip values of a money chart, already divided down to credits. */
-export const formatChartMoney = (v: number) =>
-  active === 'idr' ? rupiah(v, Math.abs(v) < 1 ? 4 : Math.abs(v) < 1000 ? 2 : 0) : `$${v < 1 ? v.toFixed(4) : v.toFixed(2)}`
+export const formatChartMoney = (v: number) => money(active, v)
 
 /**
  * A history amount: the real figure in the currency it was booked in. When that is not the deployment
@@ -144,15 +152,20 @@ export function formatByCurrency(by: { usd: number; idr: number } | null | undef
 export const formatTotal = (nano: number, estimated?: boolean) => `${estimated ? '~' : ''}${formatUsd(nano)}`
 
 export const formatIdr = (n: number) =>
-  new Intl.NumberFormat(getLocale(), { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n)
+  new Intl.NumberFormat(getLocale(), { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n)
 
 /** A rupiah exchange rate, keeping up to 2 decimals (e.g. Rp 284,48). */
 export const formatRupiahRate = (n: number) =>
   new Intl.NumberFormat(getLocale(), { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n)
 
-/** A dollar exchange rate, keeping enough decimals for small currencies (e.g. US$0.0114). */
+/** A dollar exchange rate, keeping enough decimals for small currencies (e.g. US$0,0114). */
 export const formatUsdRate = (n: number) =>
-  new Intl.NumberFormat(getLocale(), { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: n < 1 ? 4 : 2 }).format(n)
+  new Intl.NumberFormat(getLocale(), {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: Math.abs(n) < 1 ? 4 : 2,
+  }).format(n)
 
 /** Dollars a gateway charged, from cents. */
 export const formatUsdCents = (cents: number) =>
@@ -196,11 +209,26 @@ export function formatRelative(iso: string) {
 
 export const formatNumber = (n: number) => new Intl.NumberFormat(getLocale()).format(n)
 
+/** Context length: 128000 → "128 K", 1000000 → "1 M". */
+export function formatContext(value: number | null | undefined) {
+  if (value == null || !Number.isFinite(value) || value <= 0) return '—'
+  const units: Array<[number, string]> = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']]
+  for (let i = 0; i < units.length; i++) {
+    const [div, suffix] = units[i]
+    if (value < div) continue
+    const v = roundTo(value / div, 2)
+    if (v >= 1000 && i > 0) {
+      const [nextDiv, nextSuffix] = units[i - 1]
+      return `${formatDecimalWith(value / nextDiv, 2)} ${nextSuffix}`
+    }
+    return `${formatDecimalWith(v, 2)} ${suffix}`
+  }
+  return new Intl.NumberFormat(getLocale(), { maximumFractionDigits: 0 }).format(value)
+}
+
 /** Rough rupiah equivalent of a USD amount, e.g. `~Rp 230`; small amounts keep decimals. */
 export function formatIdrEstimate(usd: number, idrPerUsd: number) {
-  const idr = usd * idrPerUsd
-  const digits = idr > 0 && idr < 1 ? 2 : 0
-  return `~Rp ${new Intl.NumberFormat(getLocale(), { maximumFractionDigits: digits }).format(idr)}`
+  return `~${money('idr', usd * idrPerUsd)}`
 }
 
 /** Share of prompt tokens served from cache, 0–100. */

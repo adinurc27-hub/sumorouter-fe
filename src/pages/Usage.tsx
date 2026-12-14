@@ -354,12 +354,12 @@ export default function Usage() {
             />
             <Metric
               label={t('usage.inputTokens')}
-              value={formatCompact(totals.prompt_tokens)}
+              value={formatNumber(totals.prompt_tokens)}
               sub={t('usage.cachedPct', { pct: cacheHitPercent(totals.cached_tokens, totals.prompt_tokens).toFixed(0) })}
             />
             <Metric
               label={t('usage.outputTokens')}
-              value={formatCompact(totals.completion_tokens)}
+              value={formatNumber(totals.completion_tokens)}
               sub={totals.avg_tps != null ? t('usage.avgTpsSub', { tps: formatNumber(Math.round(totals.avg_tps)) }) : undefined}
             />
           </div>
