@@ -1,5 +1,5 @@
 import { Loader } from '@cloudflare/kumo'
-import { CpuIcon, MagnifyingGlassIcon, SealPercentIcon, SparkleIcon } from '@phosphor-icons/react'
+import { CpuIcon, ListIcon, MagnifyingGlassIcon, SealPercentIcon, SparkleIcon, SquaresFourIcon } from '@phosphor-icons/react'
 import { useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { ProviderLogo } from '../components/ProviderLogo'
@@ -13,6 +13,17 @@ import { providerKey, providerName } from '../lib/providerLogo'
 
 type PriceFormat = (nano: number) => string
 const CURRENCY_KEY = 'sumorouter.models.currency'
+const VIEW_KEY = 'sumorouter.models.view'
+type View = 'table' | 'grid'
+
+function storedView(): View {
+  try {
+    const value = localStorage.getItem(VIEW_KEY)
+    return value === 'grid' || value === 'table' ? value : 'table'
+  } catch {
+    return 'table'
+  }
+}
 
 function storedCurrency(): Currency | null {
   try {
@@ -327,6 +338,46 @@ function ModelTable({ models, formatPrice, formatFlat }: { models: PublicModel[]
   )
 }
 
+/** Card grid: the same prices as the table, arranged for quick scanning. */
+function ModelGrid({ models, formatPrice, formatFlat }: { models: PublicModel[]; formatPrice: PriceFormat; formatFlat: PriceFormat }) {
+  const { t } = useI18n()
+  return (
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {models.map((m) => (
+        <div key={m.slug} className="flex min-w-0 flex-col rounded-2xl border border-kumo-line bg-kumo-base p-4">
+          <div className="flex min-w-0 items-start gap-3">
+            <ProviderLogo provider={m.owned_by} size={28} />
+            <div className="min-w-0 flex-1">
+              <ModelName m={m} />
+              <ProviderLine m={m} />
+            </div>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+            <div>
+              <div className="text-kumo-subtle">{t('models.input')}</div>
+              <div className="font-medium text-kumo-default"><Price m={m} field="input" formatPrice={formatPrice} /></div>
+            </div>
+            <div>
+              <div className="text-kumo-subtle">{t('models.output')}</div>
+              <div className="font-medium text-kumo-default"><Price m={m} field="output" formatPrice={formatPrice} /></div>
+            </div>
+            <div>
+              <div className="text-kumo-subtle">{t('models.cacheRead')}</div>
+              <div className="text-kumo-default"><Price m={m} field="cache" formatPrice={formatPrice} /></div>
+            </div>
+            <div>
+              <div className="text-kumo-subtle">{t('models.context')}</div>
+              <div className="text-kumo-default">{m.context_length > 0 ? formatContext(m.context_length) : '—'}</div>
+            </div>
+          </div>
+          <CacheWriteLine m={m} formatPrice={formatPrice} />
+          <MinCharge m={m} formatFlat={formatFlat} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
 type Mode = 'all' | 'chat' | 'embedding' | 'decision'
 
 /** The model catalog in the landing page's layout: filter card + table + mobile rows. */
@@ -340,6 +391,15 @@ export function ModelList({ limit }: { limit?: number }) {
   const base: Currency = billing?.currency === 'usd' ? 'usd' : 'idr'
   const rate = billing?.idr_per_usd ?? 0
   const [preferred, setPreferred] = useState<Currency | null>(storedCurrency)
+  const [view, setView] = useState<View>(storedView)
+  const chooseView = (next: View) => {
+    setView(next)
+    try {
+      localStorage.setItem(VIEW_KEY, next)
+    } catch {
+      // Private mode: the view just lasts for this visit.
+    }
+  }
   const currency = preferred && (preferred === base || rate > 0) ? preferred : base
   const choose = (next: Currency) => {
     if (next !== base && rate <= 0) return
@@ -436,8 +496,9 @@ export function ModelList({ limit }: { limit?: number }) {
             <span>
               <strong className="font-semibold text-kumo-strong">{matches.length}</strong> {t('models.countShownLabel')}
             </span>
+            <div className="ml-auto flex items-center gap-1.5">
             <div
-              className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-kumo-line bg-kumo-elevated p-0.5"
+              className="inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-kumo-line bg-kumo-elevated p-0.5"
               role="group"
               aria-label={t('models.currency')}
               title={rate > 0 ? t('models.rateHint', { rate: formatNumber(rate) }) : undefined}
@@ -471,6 +532,41 @@ export function ModelList({ limit }: { limit?: number }) {
                 <span className="text-[11px] font-semibold leading-none">Rp</span>
               </button>
             </div>
+            <div
+              className="inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-kumo-line bg-kumo-elevated p-0.5"
+              role="group"
+              aria-label={t('models.view')}
+            >
+              <button
+                type="button"
+                aria-pressed={view === 'grid'}
+                onClick={() => chooseView('grid')}
+                aria-label={t('models.viewCards')}
+                title={t('models.viewCards')}
+                className={`inline-flex h-6 w-8 items-center justify-center rounded-md transition ${
+                  view === 'grid'
+                    ? 'bg-kumo-base text-kumo-strong shadow-sm ring-1 ring-kumo-line'
+                    : 'text-kumo-subtle hover:text-kumo-strong'
+                }`}
+              >
+                <SquaresFourIcon size={16} weight={view === 'grid' ? 'fill' : 'regular'} />
+              </button>
+              <button
+                type="button"
+                aria-pressed={view === 'table'}
+                onClick={() => chooseView('table')}
+                aria-label={t('models.viewTable')}
+                title={t('models.viewTable')}
+                className={`inline-flex h-6 w-8 items-center justify-center rounded-md transition ${
+                  view === 'table'
+                    ? 'bg-kumo-base text-kumo-strong shadow-sm ring-1 ring-kumo-line'
+                    : 'text-kumo-subtle hover:text-kumo-strong'
+                }`}
+              >
+                <ListIcon size={16} weight={view === 'table' ? 'bold' : 'regular'} />
+              </button>
+            </div>
+            </div>
           </div>
         </div>
       )}
@@ -486,7 +582,11 @@ export function ModelList({ limit }: { limit?: number }) {
           <p className="mt-1 text-sm text-kumo-subtle">{t(narrowed ? 'models.emptyFilterDesc' : 'models.emptyDesc')}</p>
         </div>
       ) : (
-        <ModelTable models={shown} formatPrice={formatPrice} formatFlat={formatFlat} />
+        view === 'grid' && !limit ? (
+          <ModelGrid models={shown} formatPrice={formatPrice} formatFlat={formatFlat} />
+        ) : (
+          <ModelTable models={shown} formatPrice={formatPrice} formatFlat={formatFlat} />
+        )
       )}
     </div>
   )
