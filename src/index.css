@@ -118,3 +118,8 @@ body {
   color: #8b8b98 !important;
   opacity: 0.55;
 }
+
+/* The Reka mark ships as currentColor, so invert it on dark surfaces. */
+[data-mode='dark'] img[src='/logos/reka.svg'] {
+  filter: invert(1) brightness(1.8);
+}
