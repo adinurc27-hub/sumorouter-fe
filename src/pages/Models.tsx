@@ -336,7 +336,6 @@ export function ModelList({ limit }: { limit?: number }) {
   const [q, setQ] = useState('')
   const [mode, setMode] = useState<Mode>('all')
   const [provider, setProvider] = useState('all')
-  const [freeOnly, setFreeOnly] = useState(false)
   const { data: billing } = useQuery(billingConfigQuery)
   const base: Currency = billing?.currency === 'usd' ? 'usd' : 'idr'
   const rate = billing?.idr_per_usd ?? 0
@@ -363,7 +362,6 @@ export function ModelList({ limit }: { limit?: number }) {
     }
     return Array.from(map.entries()).sort((a, b) => a[1].localeCompare(b[1]))
   }, [data])
-  const freeCount = data.filter((m) => m.is_free).length
   const modes: { value: Mode; label: string }[] = [
     { value: 'all', label: t('models.modeAll') },
     { value: 'chat', label: t('models.modeChat') },
@@ -374,11 +372,10 @@ export function ModelList({ limit }: { limit?: number }) {
   const matches = data
     .filter((m) => (mode === 'all' ? true : m.mode === mode))
     .filter((m) => (provider === 'all' ? true : providerKey(m.owned_by) === provider))
-    .filter((m) => (!freeOnly ? true : m.is_free))
     .filter((m) => `${m.slug} ${m.name} ${m.owned_by} ${m.description ?? ''}`.toLowerCase().includes(q.toLowerCase()))
     .sort((a, b) => Number(!!b.is_free) - Number(!!a.is_free) || a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }))
   const shown = matches.slice(0, limit)
-  const narrowed = q.trim() !== '' || mode !== 'all' || provider !== 'all' || freeOnly
+  const narrowed = q.trim() !== '' || mode !== 'all' || provider !== 'all'
 
   return (
     <div className="space-y-4">
@@ -432,33 +429,12 @@ export function ModelList({ limit }: { limit?: number }) {
                   </option>
                 ))}
               </select>
-
-              {freeCount > 0 && (
-                <button
-                  type="button"
-                  aria-pressed={freeOnly}
-                  onClick={() => setFreeOnly((value) => !value)}
-                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition ${
-                    freeOnly
-                      ? 'bg-linear-to-r from-emerald-500 to-teal-500 text-white shadow-sm shadow-emerald-500/30'
-                      : 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300'
-                  }`}
-                >
-                  <SparkleIcon weight="fill" />
-                  {t('models.freeFilter', { n: freeCount })}
-                </button>
-              )}
             </div>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-kumo-subtle">
             <span>
               <strong className="font-semibold text-kumo-strong">{matches.length}</strong> {t('models.countShownLabel')}
-            </span>
-            <span className="text-kumo-line">•</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-0.5 font-medium text-brand-strong">
-              <SparkleIcon size={11} weight="fill" />
-              {t('models.catalogBadge')}
             </span>
             <div
               className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-kumo-line bg-kumo-elevated p-0.5"
