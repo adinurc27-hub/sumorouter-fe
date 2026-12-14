@@ -441,7 +441,7 @@ export function ModelList({ limit }: { limit?: number }) {
     <div className="space-y-4">
       {!limit && (
         <div className="rounded-2xl border border-kumo-line bg-kumo-base p-4 sm:p-5">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+          <div className="flex flex-col gap-3">
             <div className="relative flex-1">
               <MagnifyingGlassIcon
                 size={17}
