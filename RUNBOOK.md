@@ -207,9 +207,11 @@ console file, the landing data file, and the sample snippets. Then verify
 
 Provider: **Sumopod Email SMTP** (`smtp.sumopod.com:465`, SSL/TLS). It is
 configured in the apex admin under **Settings → Email**; no email secret lives in
-this repository.
+this repository. The active sending domain is `gorouter.id` (migrated from
+`gorouter.biz.id` on 2026-12-15); `support@gorouter.id` is the public support
+contact.
 
-DNS records on the domain's Sumopod DNS page:
+DNS records for `gorouter.id` live at **Hostinger**:
 
 | Type | Name | Purpose |
 | --- | --- | --- |
@@ -225,10 +227,33 @@ press **Verify** in Postmaster. There is no confirmation email — verification 
 purely DNS. Health and reputation charts stay at "not enough data" until traffic
 to Gmail builds up.
 
-Sender address: `admin@gorouter.biz.id`. SMTP credentials are created in Sumopod
+Sender address: `admin@gorouter.id`. SMTP credentials are created in Sumopod
 → Email SMTP → Credentials; the password is shown once, keep it in the password
 manager. The admin panel stores the password encrypted — leaving the password
 field blank on save keeps the stored value.
+
+### `gorouter.id` email migration
+
+- Added `gorouter.id` in Sumopod → Email SMTP → Custom Domain. Verification
+  initially stayed **Pending** with `{"spf":false,"dkim":true,"validTxt":false}`
+  even though public resolvers returned all records; retrying **Verify DNS
+  settings** on 2026-12-15 returned `{"spf":true,"dkim":true,"validTxt":true}`
+  and the domain became **Verified**.
+- Admin → **Settings → Email** sender is `admin@gorouter.id`. A test on
+  2026-12-15 returned `200 {"sent":true}`; Sumopod Activity Log showed
+  **Delivered**, and Gmail "Show details" showed `mailed-by:
+  eoj08rlx.indonesia.super.kirimemail.co` and `Signed by: gorouter.id`. The
+  first message landed in Gmail Spam ("similar to messages that were identified
+  as spam in the past") even though authentication passed — keep warming up the
+  new domain and ask recipients to press **Not spam**.
+- `gorouter.biz.id` remains verified in Sumopod as a fallback. If a
+  `gorouter.id` sender fails with `502`, temporarily revert the sender to
+  `admin@gorouter.biz.id` until Sumopod fixes the domain.
+- Inbound mail is **not configured**: `gorouter.id` has no MX/mailbox yet.
+  `support@gorouter.id` appears on the landing/console as a contact address, but
+  receiving replies requires a Hostinger mailbox or external forwarder.
+- The old `gorouter.biz.id` records remain on Sumopod DNS for the fallback
+  sender.
 
 When "password reset by email isn't available" appears, the mailer is disabled or
 the credentials are wrong. Check **Settings → Email**, press **Kirim uji coba**,
@@ -249,7 +274,7 @@ phishing looks like, so extra context and a branded footer help filters. Use
 **Kirim uji coba ke saya** inside a template to send it to your own address
 before changing anything that affects customers.
 
-Gmail decides spam placement mainly from sender reputation, and `gorouter.biz.id`
+Gmail decides spam placement mainly from sender reputation, and `gorouter.id`
 is a new sending domain. Expect a warm-up period even when authentication passes.
 Ways to speed it up:
 
@@ -260,7 +285,7 @@ Ways to speed it up:
 - Do not switch sender addresses between `admin@`, `no-reply@`, etc. Pick one.
 
 To check authentication, open the received message in Gmail → **Show original**
-and confirm `SPF: pass`, `DKIM: pass` with `d=gorouter.biz.id`, and `DMARC: pass`.
+and confirm `SPF: pass`, `DKIM: pass` with `d=gorouter.id`, and `DMARC: pass`.
 
 ## Known limitations
 

@@ -35,7 +35,7 @@ triage — live in [`RUNBOOK.md`](./RUNBOOK.md).
 ## Custom domain
 
 `console.gorouter.id` needs a DNS record at the domain's nameservers
-(`ns1.sumopod.com` / `ns2.sumopod.com`), not Cloudflare:
+(Hostinger: `apollo.dns-parking.com` / `athena.dns-parking.com`), not Cloudflare:
 
 ```
 console  CNAME  gorouter-console.pages.dev
@@ -67,7 +67,7 @@ auth or payment flow breaks. The console can stay up as a catalog preview.
   as a fallback.
 - `public/robots.txt` allows crawling so the noindex header is seen; do not
   switch it to `Disallow`, which can leave URLs indexed without content.
-- The marketing/SEO surface stays on `www.gorouter.biz.id`.
+- The marketing/SEO surface stays on `https://gorouter.id`.
 
 ## Payment return
 
@@ -109,23 +109,28 @@ must stay untouched.
 
 Email runs on the Sumopod **Email SMTP** service (`smtp.sumopod.com`, port 465,
 SSL) and is configured inside the GoRouter admin, not in the Sumopod app
-environment.
+environment. Active sending domain: `gorouter.id` (verified 2026-12-15;
+`gorouter.biz.id` kept as fallback).
 
-1. Sumopod → **Email SMTP → Custom Domain**: add `gorouter.biz.id` and put the
-   listed records on the domain's DNS page — TXT `trx_ke._domainkey` (DKIM), TXT
-   `@` with `v=spf1 mx include:spf.kirim.email ~all`, TXT `@` with
-   `sumo-verification=…`, plus an optional TXT `_dmarc`
-   (`v=DMARC1; p=none; rua=mailto:…`). Click **Verify DNS settings**.
+1. Sumopod → **Email SMTP → Custom Domain**: add `gorouter.id` and put the listed
+   records on Hostinger DNS — TXT `trx_ke._domainkey` (DKIM), TXT `@` with
+   `v=spf1 mx include:spf.kirim.email ~all`, TXT `@` with `sumo-verification=…`,
+   plus TXT `_dmarc` (`v=DMARC1; p=none; rua=mailto:…`). Click **Verify DNS
+   settings**; it can stay Pending for a while before turning Verified.
 2. Sumopod → **Email SMTP → Credentials**: create an SMTP credential. The password
    is shown once; keep it in the password manager.
 3. Apex admin → **Settings → Email**: enable, provider **SMTP**, sender
-   `admin@gorouter.biz.id`, name `GoRouter`, host `smtp.sumopod.com`, port `465`,
+   `admin@gorouter.id`, name `GoRouter`, host `smtp.sumopod.com`, port `465`,
    security `SSL/TLS`, and the credential username/password. Save.
 4. Press **Kirim uji coba** to send a test, then check the password reset flow.
+   Success is `200 {"sent":true}` and **Delivered** in Sumopod → Email SMTP →
+   Activity Log. If it returns `502`, revert the sender to
+   `admin@gorouter.biz.id` until the new domain verifies.
 
-The account includes 1,000 email credits. Signup confirmation, password reset, and
-billing templates are edited in the same panel. Recovery and rotation steps live
-in [`RUNBOOK.md`](./RUNBOOK.md).
+`gorouter.id` has no MX/mailbox yet: `support@gorouter.id` is a published contact
+address, but inbound replies need Hostinger Email or a forwarder. Signup
+confirmation, password reset, and billing templates are edited in the same panel.
+Recovery and rotation steps live in [`RUNBOOK.md`](./RUNBOOK.md).
 
 ## Admin login
 
