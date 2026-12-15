@@ -77,7 +77,7 @@ export const id = {
   'models.capWebsockets': 'Websockets',
   'models.capRealtime': 'Realtime',
   'models.capImageEditing': 'Pengeditan gambar',
-  'models.capContext128k': 'Konteks 128K atau lebih',
+  'models.capContext128k': 'Konteks 128K hingga 1M',
   'models.capContext1m': 'Konteks 1M atau lebih',
   'models.countShownLabel': 'model ditampilkan',
   'models.catalogBadge': 'Katalog lengkap',

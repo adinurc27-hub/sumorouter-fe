@@ -79,7 +79,7 @@ export const en: Messages = {
   'models.capWebsockets': 'Websockets',
   'models.capRealtime': 'Realtime',
   'models.capImageEditing': 'Image editing',
-  'models.capContext128k': '128K context or more',
+  'models.capContext128k': '128K context until 1M',
   'models.capContext1m': '1M context or more',
   'models.countShownLabel': 'models shown',
   'models.catalogBadge': 'Full catalog',

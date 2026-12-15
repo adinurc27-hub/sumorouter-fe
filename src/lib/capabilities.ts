@@ -96,7 +96,7 @@ const featureSets = new Map<string, Set<string>>(
  * capabilities come from the synced Cheaper Inference feature list.
  */
 export function modelHasCapability(m: PublicModel, key: CapabilityKey): boolean {
-  if (key === 'context-128k') return m.context_length >= 128_000
+  if (key === 'context-128k') return m.context_length >= 128_000 && m.context_length < 1_000_000
   if (key === 'context-1m') return m.context_length >= 1_000_000
   if (key === 'image-input') return !!m.supports_vision || !!featureSets.get(m.slug)?.has('image-input')
   if (key === 'reasoning') return !!m.supports_reasoning || !!featureSets.get(m.slug)?.has('reasoning')
