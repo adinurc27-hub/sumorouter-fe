@@ -1,0 +1,2843 @@
+{
+  "abliteration-abliterated-model-large-flash": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k",
+    "context-1m"
+  ],
+  "aion-3.0": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k"
+  ],
+  "aion-3.0-mini": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k"
+  ],
+  "aion-3.5": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k"
+  ],
+  "aion-3.5-mini": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k"
+  ],
+  "qwen3.7-plus": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k"
+  ],
+  "qwen3.8-flash": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "qwen3.8-max": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "qwen4-max": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "qwen-3-14b": [
+    "reasoning",
+    "tool-use",
+    "structured-output"
+  ],
+  "qwen3-235b-a22b-2507": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "qwen-3-30b": [
+    "reasoning",
+    "tool-use",
+    "structured-output"
+  ],
+  "qwen3-30b-a3b": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "qwen-3-32b": [
+    "reasoning",
+    "tool-use",
+    "structured-output"
+  ],
+  "qwen3.5-27b": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "qwen3.5-35b-a3b": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "qwen3.5-397b-a17b": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "qwen3.5-9b": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "qwen3.5-flash": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "qwen3.5-plus": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "qwen3.6-27b": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "context-128k"
+  ],
+  "qwen3.6-35b-a3b": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "qwen3.6-plus": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "qwen3.6-plus-uncensored": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k",
+    "context-1m"
+  ],
+  "qwen3.7-flash": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "qwen3.7-max": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k"
+  ],
+  "qwen3.8-2.4t-a95b": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "qwen3.8-27b": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k"
+  ],
+  "qwen3.8-max-0902": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "qwen3.8-max-prime": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "qwen3.8-omni-flash": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "qwen3-coder-30b-a3b": [
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "qwen3-coder-30b-a3b-instruct": [
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "qwen3-coder-next": [
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "qwen3-coder-turbo": [
+    "tool-use",
+    "context-128k"
+  ],
+  "qwen3-next-80b-a3b-instruct": [
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "qwen3-vl-235b-a22b-instruct": [
+    "image-input",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "qwen3-vl-30b-a3b-instruct": [
+    "image-input",
+    "video-input",
+    "tool-use",
+    "structured-output"
+  ],
+  "qwen3-vl-30b-a3b-thinking": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "qwen3-vl-instruct": [
+    "image-input",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "qwen4-35b-a3b": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "ergo-1.0": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "nova-2-lite": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k",
+    "context-1m"
+  ],
+  "nova-lite": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "nova-micro": [
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "nova-pro": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "claude-sonnet-5": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-fable-5": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-fable-5.1": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-fable-5.2": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-fable-5.2-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-haiku-4.5": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k"
+  ],
+  "claude-haiku-5.5": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-opus-4.5": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k"
+  ],
+  "claude-opus-4.6": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-opus-4.7": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-opus-4.8": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-opus-4.8-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-opus-5": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-opus-5.5": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-opus-5.5-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-opus-5-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-sonnet-4.5": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "explicit-caching",
+    "context-128k"
+  ],
+  "claude-sonnet-4.6": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "claude-sonnet-5.5": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "bison-1": [
+    "image-input",
+    "context-128k"
+  ],
+  "groundhog-1": [
+    "image-input",
+    "context-128k"
+  ],
+  "seed-2.0-code": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "context-128k"
+  ],
+  "seed-2.1-turbo": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "context-128k"
+  ],
+  "apex": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "command-a": [
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "command-a-plus": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "embed-v4.0": [
+    "image-input",
+    "context-128k"
+  ],
+  "embed-v5.0-fast": [
+    "context-128k"
+  ],
+  "embed-v5.0-pro": [
+    "context-128k"
+  ],
+  "deepseek-v4.1-flash-1017": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "deepseek-v4-flash": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "deepseek-v4-pro": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "deepseek-r1": [
+    "reasoning",
+    "tool-use",
+    "context-128k"
+  ],
+  "deepseek-r1-0528": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "deepseek-r1-community": [
+    "reasoning",
+    "tool-use"
+  ],
+  "deepseek-v3": [
+    "tool-use",
+    "structured-output"
+  ],
+  "deepseek-v3.1": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "deepseek-v3.2": [
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "deepseek-v3.2-thinking": [
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "deepseek-v4.1-flash": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "deepseek-v4.1-flash-1017-fast": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "deepseek-v4.1-flash-1017-ultrafast": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "deepseek-v4.1-flash-fast": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "deepseek-v4-flash-0731": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "deepseek-v4-flash-0731-fast": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k",
+    "context-1m"
+  ],
+  "deepseek-v4-flash-vision-exp": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "deepseek-v4-pro-0813": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "glimpse": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "ember-1": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "e2ee-gemma-4-26b-a4b-uncensored-p": [
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "embeddinggemma-2": [
+    "image-input",
+    "audio-input",
+    "video-input"
+  ],
+  "gemini-2.5-flash": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-2.5-flash-lite": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-2.5-pro": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-3.1-flash-lite": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-3.1-flash-lite-preview": [
+    "image-input",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-3.1-pro-preview": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-3.5-flash": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-3.5-flash-lite": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-3.6-flash": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-3.7-flash": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-3.8-flash": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-3-flash": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gemini-4-argon": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-4-carbon": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-4-hydrogen": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-4-neon": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-4-neon-fast": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gemini-decision-1": [
+    "image-input",
+    "file-input",
+    "context-128k"
+  ],
+  "gemini-nano-banana-3": [
+    "image-input",
+    "reasoning",
+    "web-search",
+    "image-edit",
+    "context-128k"
+  ],
+  "gemma-3-12b-it": [
+    "image-input",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "gemma-3-27b-it": [
+    "image-input",
+    "tool-use",
+    "structured-output"
+  ],
+  "gemma-3-4b-it": [
+    "image-input",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "gemma-4-26b-a4b-it": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gemma-4-31b-it": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "heygen-decision-1": [
+    "image-input",
+    "video-input",
+    "context-128k"
+  ],
+  "heygen-decision-1-turbo": [
+    "image-input",
+    "video-input",
+    "context-128k"
+  ],
+  "ampersand-v0.1": [
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "mercury-3": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "ling-3.1-flash": [
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "ling-3.1-flash-1019": [
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "ling-3.0-flash": [
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "ling-3.0-flash-fin": [
+    "reasoning",
+    "tool-use",
+    "context-128k"
+  ],
+  "ling-3.0-flash-sante": [
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "ling-3.0-flash-vl": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "context-128k"
+  ],
+  "schematron-v2-small": [
+    "structured-output",
+    "context-128k"
+  ],
+  "schematron-v2-turbo": [
+    "structured-output",
+    "context-128k"
+  ],
+  "interfaze-beta": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k",
+    "context-1m"
+  ],
+  "d1.2": [
+    "image-input"
+  ],
+  "d1.2-ultra": [
+    "image-input"
+  ],
+  "d1.3-ultra": [
+    "image-input"
+  ],
+  "lfm2.5-24b-a2b": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "liquid-d1-ultra": [
+    "image-input"
+  ],
+  "longcat-2.5": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "muse-ember-1.1": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "llama-3.1-70b": [
+    "tool-use",
+    "context-128k"
+  ],
+  "llama-3.1-8b": [
+    "tool-use",
+    "structured-output"
+  ],
+  "llama-3.3-70b": [
+    "tool-use",
+    "context-128k"
+  ],
+  "llama-4-maverick": [
+    "image-input",
+    "tool-use",
+    "context-128k"
+  ],
+  "llama-4-scout": [
+    "image-input",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "llama-guard-4-12b": [
+    "image-input",
+    "context-128k"
+  ],
+  "muse-ember": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "muse-glimmer-30b": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "muse-spark-1.1": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "muse-spark-1.2": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "muse-spark-1.2-contributor": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "muse-spark-1.3": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "muse-spark-1.3-contributor": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "muse-spark-open": [
+    "image-input",
+    "audio-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "muse-wonder-1.0": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "microsoft-decision-1.1": [
+    "image-input"
+  ],
+  "mimo-v2.6-flash": [
+    "image-input",
+    "audio-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "mimo-v2.6-pro": [
+    "image-input",
+    "audio-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "mimo-v2.6-pro-ultraspeed": [
+    "image-input",
+    "audio-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "macaron-v1-tall": [
+    "reasoning",
+    "tool-use",
+    "context-128k"
+  ],
+  "macaron-v1-venti": [
+    "reasoning",
+    "tool-use",
+    "context-128k",
+    "context-1m"
+  ],
+  "MiniMax-M3.1-Flash": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "minimax-m2": [
+    "tool-use",
+    "structured-output",
+    "context-128k",
+    "context-1m"
+  ],
+  "minimax-m2.1": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "minimax-m2.5": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "minimax-m2.7": [
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "minimax-m3": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "minimax-m4": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "codestral": [
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "devstral-2-123b": [
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "magistral-small-2509": [
+    "image-input",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "ministral-14b": [
+    "image-input",
+    "file-input",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "ministral-3b": [
+    "image-input",
+    "tool-use",
+    "context-128k"
+  ],
+  "ministral-8b": [
+    "image-input",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "mistral-large-3": [
+    "image-input",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "mistral-large-4": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "mistral-medium-3.5": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "mistral-nemo": [
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "mistral-small": [
+    "image-input",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "mistral-small-3.2-24b-instruct": [
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "voxtral-small-24b-2507": [
+    "audio-input"
+  ],
+  "toast-1": [
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "mo": [
+    "image-input",
+    "context-128k"
+  ],
+  "kimi-k3": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "kimi-k2": [
+    "tool-use",
+    "context-128k"
+  ],
+  "kimi-k2.5": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "kimi-k2.6": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "kimi-k2.7-code": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "kimi-k2-thinking": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "kimi-k3-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "kimi-k2-0905": [
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "kimi-k2.7-code-highspeed": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "kimi-k3.1-pro": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "kimi-k3.1-pro-highspeed": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "morph-v3-fast": [
+    "structured-output"
+  ],
+  "morph-v3-large": [
+    "structured-output"
+  ],
+  "drex-max-v1.2": [
+    "image-input",
+    "context-128k"
+  ],
+  "llama-nemotron-embed-vl-1b-v2": [
+    "image-input"
+  ],
+  "nemotron-3.5-lightning": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "nemotron-3.5-lightning-free": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "nemotron-3.5-super-vl": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "nemotron-3-super-120b-a12b": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "nemotron-3-ultra-550b-a55b": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "nemotron-nano-12b-v2-vl": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "context-128k"
+  ],
+  "nemotron-nano-9b-v2": [
+    "reasoning",
+    "tool-use",
+    "context-128k"
+  ],
+  "nvidia-nemotron-3.5-lightning-30b-a3b": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-4.1": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-4.1-mini": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-4o": [
+    "image-input",
+    "file-input",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-4o-mini": [
+    "image-input",
+    "file-input",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.4": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-5.4-mini": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.4-nano": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.6-luna": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-5.6-sol": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-5.6-terra": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-5-mini": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5-nano": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-6-luna": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-4.1-fast": [
+    "image-input",
+    "file-input",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-4.1-mini-fast": [
+    "image-input",
+    "file-input",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-4.1-nano": [
+    "image-input",
+    "file-input",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-4o-fast": [
+    "image-input",
+    "file-input",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-4o-mini-fast": [
+    "image-input",
+    "file-input",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.1-codex": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.1-codex-max": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.1-codex-mini": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.1-thinking": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.1-thinking-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.2": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.2-codex": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.2-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.3-codex": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.3-codex-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.4-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-5.4-mini-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-5.5": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-5.5-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-5.6-luna-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-5.6-luna-pro": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-5.6-sol-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-5.6-terra-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-5-codex": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-6.1-sol": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6.1-sol-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6.1-sol-pro": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6.1-terra": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6.1-terra-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6.2-astra": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6.2-astra-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6.2-sol": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6.2-sol-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6.2-sol-pro": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6.3-astra": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6.3-astra-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6-astra": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6-astra-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6-luna-decisions": [
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6-luna-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6-luna-pro": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6-sol": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6-sol-fast": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6-sol-pro": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-oss-120b": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-oss-20b": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "gpt-oss-safeguard-120b": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "gpt-oss-safeguard-20b": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "o3": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "o3-mini": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "ultramarine-1-flash": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "particle-1": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "pplx-decider-flash-v1.2": [
+    "image-input",
+    "context-128k"
+  ],
+  "pplx-decider-flash-v1.3": [
+    "image-input",
+    "context-128k"
+  ],
+  "pplx-decider-v1.2": [
+    "image-input",
+    "context-128k"
+  ],
+  "pplx-decider-v1.3": [
+    "image-input",
+    "context-128k"
+  ],
+  "sonar": [
+    "image-input",
+    "reasoning",
+    "structured-output",
+    "web-search"
+  ],
+  "arrow-2": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "arrow-2-telos": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "flint-v1.1": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "beam": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "beam-contributor": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "reka-edge": [
+    "tool-use",
+    "structured-output"
+  ],
+  "fugu-max": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "fugu-ultra-v2": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "fugu-ultra": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k",
+    "context-1m"
+  ],
+  "namazu": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "scaledown-classify-1": [
+    "image-input",
+    "file-input"
+  ],
+  "scaledown-summarize-1": [
+    "context-128k",
+    "context-1m"
+  ],
+  "grok-4.20-non-reasoning-beta": [
+    "image-input",
+    "file-input",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "grok-4.20-reasoning-beta": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "grok-4.6": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "glyph-cluster": [
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "step-3.7-flash": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "step-5": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "step-5-preview": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "subq-savant-1.4": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "subq-snap-1.2": [
+    "image-input",
+    "context-128k"
+  ],
+  "hy4": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "hy4-flash": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "hy3": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "hy4-preview": [
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "hy-mt2-plus": [
+    "structured-output"
+  ],
+  "hy-mt2-pro": [
+    "structured-output"
+  ],
+  "inkling": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k",
+    "context-1m"
+  ],
+  "inkling-2-mini": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "inkling-2-small": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "inkling-small": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "jev-1.13.0": [
+    "image-input"
+  ],
+  "jev-1.14.0": [
+    "image-input"
+  ],
+  "venice-uncensored-1.2": [
+    "image-input",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "venice-uncensored-role-play": [
+    "image-input",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k"
+  ],
+  "palmyra-vision-7b": [
+    "image-input",
+    "tool-use",
+    "structured-output"
+  ],
+  "grok-4.7": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "grok-4": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k",
+    "context-1m"
+  ],
+  "grok-4.1-fast-non-reasoning": [
+    "image-input",
+    "tool-use",
+    "structured-output",
+    "context-128k",
+    "context-1m"
+  ],
+  "grok-4.1-fast-reasoning": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k",
+    "context-1m"
+  ],
+  "grok-4.20-multi-agent": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "grok-4.20-multi-agent-beta": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "grok-4.20-non-reasoning": [
+    "image-input",
+    "file-input",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "grok-4.20-reasoning": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "grok-4.3": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "grok-4.5": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "mimo-v2.6-flash-mopd": [
+    "image-input",
+    "audio-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k",
+    "context-1m"
+  ],
+  "glm-5.2": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "glm-5.3": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "glm-5.3-flash": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "glm-4.5": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "glm-4.5-air": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "glm-4.5v": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching"
+  ],
+  "glm-4.6": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "glm-4.7": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "glm-4.7-flash": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "glm-4.7-flash-heretic": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k"
+  ],
+  "glm-4.7-flashx": [
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "glm-5": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "glm-5.1": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "glm-5.2-fast": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "glm-5.3-fast": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "glm-5.3-flash-uncensored": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k",
+    "context-1m"
+  ],
+  "glm-5.3-flashx": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "glm-5.3-flashx-legal": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "glm-5.4": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "glm-5-turbo": [
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "glm-5v-turbo": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k"
+  ]
+}

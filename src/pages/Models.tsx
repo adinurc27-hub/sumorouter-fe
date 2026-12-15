@@ -2,11 +2,13 @@ import { Loader } from '@cloudflare/kumo'
 import { CpuIcon, ListIcon, MagnifyingGlassIcon, SealPercentIcon, SparkleIcon, SquaresFourIcon } from '@phosphor-icons/react'
 import { useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
+import { CapabilitiesFilter } from '../components/CapabilitiesFilter'
 import { ProviderLogo } from '../components/ProviderLogo'
 import { TieredPrice } from '../components/TieredPrice'
 import { PageHeader } from '../components/ui'
 import { useI18n } from '../i18n'
 import { api, billingConfigQuery, type DiscountField, type MyModelDiscount, type PublicModel } from '../lib/api'
+import { countCapabilities, modelHasCapability, type CapabilityKey } from '../lib/capabilities'
 import { useAuth } from '../lib/auth'
 import { formatContext, formatDecimal, formatFlatPriceAs, formatNumber, formatPricePerMAs, type Currency } from '../lib/format'
 import { providerKey, providerName } from '../lib/providerLogo'
@@ -387,6 +389,7 @@ export function ModelList({ limit }: { limit?: number }) {
   const [q, setQ] = useState('')
   const [mode, setMode] = useState<Mode>('all')
   const [provider, setProvider] = useState('all')
+  const [capabilities, setCapabilities] = useState<Set<CapabilityKey>>(new Set())
   const { data: billing } = useQuery(billingConfigQuery)
   const base: Currency = billing?.currency === 'usd' ? 'usd' : 'idr'
   const rate = billing?.idr_per_usd ?? 0
@@ -429,13 +432,26 @@ export function ModelList({ limit }: { limit?: number }) {
     { value: 'decision', label: t('models.modeDecision') },
   ]
 
-  const matches = data
+  const toggleCapability = (key: CapabilityKey) => {
+    setCapabilities((current) => {
+      const next = new Set(current)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return next
+    })
+  }
+  const clearCapabilities = () => setCapabilities(new Set())
+
+  const baseMatches = data
     .filter((m) => (mode === 'all' ? true : m.mode === mode))
     .filter((m) => (provider === 'all' ? true : providerKey(m.owned_by) === provider))
     .filter((m) => `${m.slug} ${m.name} ${m.owned_by} ${m.description ?? ''}`.toLowerCase().includes(q.toLowerCase()))
+  const capabilityCounts = countCapabilities(baseMatches)
+  const matches = baseMatches
+    .filter((m) => [...capabilities].every((key) => modelHasCapability(m, key)))
     .sort((a, b) => Number(!!b.is_free) - Number(!!a.is_free) || a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }))
   const shown = matches.slice(0, limit)
-  const narrowed = q.trim() !== '' || mode !== 'all' || provider !== 'all'
+  const narrowed = q.trim() !== '' || mode !== 'all' || provider !== 'all' || capabilities.size > 0
 
   return (
     <div className="space-y-4">
@@ -480,7 +496,7 @@ export function ModelList({ limit }: { limit?: number }) {
                 value={provider}
                 onChange={(event) => setProvider(event.target.value)}
                 aria-label={t('models.provider')}
-                className="h-10 rounded-lg border border-kumo-line bg-kumo-control px-3 text-sm text-kumo-default outline-none transition focus:border-brand/40 focus:ring-2 focus:ring-brand/20"
+                className="h-10 max-w-[13rem] rounded-lg border border-kumo-line bg-kumo-control px-3 text-sm text-kumo-default outline-none transition focus:border-brand/40 focus:ring-2 focus:ring-brand/20"
               >
                 <option value="all">{t('models.allProviders')}</option>
                 {providerNames.map(([key, name]) => (
@@ -489,6 +505,13 @@ export function ModelList({ limit }: { limit?: number }) {
                   </option>
                 ))}
               </select>
+
+              <CapabilitiesFilter
+                selected={capabilities}
+                counts={capabilityCounts}
+                onToggle={toggleCapability}
+                onClear={clearCapabilities}
+              />
             </div>
           </div>
 
