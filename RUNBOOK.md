@@ -8,15 +8,15 @@ operations: deploy, rollback, backups, and incident triage.
 
 | Surface | URL | Platform | Source | Cache / notes |
 | --- | --- | --- | --- | --- |
-| Landing + public playground | `https://www.gorouter.biz.id` | Vercel | `adinurc27-hub/gorouter-landing`, branch `main` | Prerendered meta per route, `api/playground.js` serverless function |
-| Customer console | `https://console.gorouter.biz.id` | Cloudflare Pages (`gorouter-console`) | `adinurc27-hub/sumorouter-fe`, branch `main` | Pages Functions proxy `/api` and `/v1` to `BACKEND_URL`; `noindex` |
+| Landing + public playground | `https://gorouter.id` | Vercel | `adinurc27-hub/gorouter-landing`, branch `main` | Prerendered meta per route, `api/playground.js` serverless function |
+| Customer console | `https://console.gorouter.id` | Cloudflare Pages (`gorouter-console`) | `adinurc27-hub/sumorouter-fe`, branch `main` | Pages Functions proxy `/api` and `/v1` to `BACKEND_URL`; `noindex` |
 | Admin + API backend | `https://gorouter.biz.id` | Sumopod app (`103.179.67.88`) | Not in this repo | Admin UI at `/admin`; API at `/v1` |
 
-DNS lives at **Sumopod** (`ns1.sumopod.com`, `ns2.sumopod.com`), not Cloudflare:
-
-- `www` → CNAME `…vercel-dns-017.com`
-- `console` → CNAME `gorouter-console.pages.dev`
-- apex → A `103.179.67.88`
+DNS for `gorouter.id` (landing + console) lives at **Hostinger**; the apex
+`gorouter.biz.id` (API + admin) still uses Sumopod DNS. Legacy hosts redirect
+permanently: `www.gorouter.biz.id`, `www.gorouter.id`, `gorouter.ai.id`,
+`www.gorouter.ai.id` ? `https://gorouter.id`; `console.gorouter.biz.id` ?
+`https://console.gorouter.id` (Pages middleware).
 
 ## Deploy
 
@@ -32,8 +32,8 @@ git push origin main   # Vercel builds and promotes automatically
 Verify after deploy:
 
 ```powershell
-curl.exe -s -o NUL -w "%{http_code}`n" https://www.gorouter.biz.id/
-curl.exe -s -o NUL -w "%{http_code}`n" https://www.gorouter.biz.id/sitemap.xml
+curl.exe -s -o NUL -w "%{http_code}`n" https://gorouter.id/
+curl.exe -s -o NUL -w "%{http_code}`n" https://gorouter.id/sitemap.xml
 ```
 
 ### Console (Cloudflare Pages)
@@ -67,7 +67,7 @@ commit.
 1. Cloudflare dashboard → Workers & Pages → `gorouter-console` → Deployments.
 2. Find the last known-good production deployment.
 3. Use **Rollback to this deployment**.
-4. Confirm `https://console.gorouter.biz.id/` returns `200` and the login screen
+4. Confirm `https://console.gorouter.id/` returns `200` and the login screen
    loads without console errors.
 
 Git path (preferred for traceability):
@@ -113,7 +113,7 @@ each one lives and how to recover it.
 | `BACKEND_URL` | Cloudflare Pages → project → Settings → Variables (Production + Preview) | Re-enter the apex URL, then redeploy |
 | Demo playground key (`GOROUTER_DEMO_KEY`) | Vercel → landing project → Environment Variables | Regenerate on the backend, update Vercel, redeploy |
 | Playground base URL (`GOROUTER_BASE_URL`) | Vercel → landing project → Environment Variables | Set to the apex URL |
-| Google OAuth client id/secret | Backend env at apex (Sumopod) | Recreate in Google Cloud Console, update backend, verify redirect URI `https://console.gorouter.biz.id/api/auth/google/callback` |
+| Google OAuth client id/secret | Backend env at apex (Sumopod) | Recreate in Google Cloud Console, update backend, verify redirect URI `https://console.gorouter.id/api/auth/google/callback` |
 | Session/JWT signing secret | Backend env at apex | Rotating it invalidates all sessions; announce before rotating |
 | Sumopod Managed Payment API key/secret | Backend env at apex | Regenerate in the GoRuter project, update backend, restart |
 | Sumopod webhook secret/token | Backend env at apex + provider webhook config | Rotate in both places at the same time |
@@ -147,7 +147,7 @@ before promoting to production.
 
 ### Console returns 500 or blank page
 
-1. `curl.exe -s -o NUL -w "%{http_code}" https://console.gorouter.biz.id/`
+1. `curl.exe -s -o NUL -w "%{http_code}" https://console.gorouter.id/`
 2. Check Pages → Deployments → latest build log, then Functions logs.
 3. Check `https://gorouter.biz.id/api/auth/methods`. If that fails, the backend is
    down and the console proxy is fine — restart the Sumopod app.
@@ -163,15 +163,15 @@ the apex and that the apex `/v1/models` responds.
 
 1. Confirm the order exists in Billing history and its status.
 2. Check the backend received the webhook at
-   `https://gorouter.biz.id/api/webhooks/sumopod/live`.
+   `https://console.gorouter.id/api/webhooks/sumopod/live` (Cloudflare Pages proxy ? backend apex).
 3. A console return URL only changes the UI — it never credits balance. Credit
    always comes from the webhook.
 4. If the webhook was missed, replay it from the Managed Payment dashboard.
 
 ### SEO traffic drops or pages missing from search
 
-1. `https://www.gorouter.biz.id/robots.txt` must allow crawling.
-2. `https://www.gorouter.biz.id/sitemap.xml` must list the affected URL.
+1. `https://gorouter.id/robots.txt` must allow crawling.
+2. `https://gorouter.id/sitemap.xml` must list the affected URL.
 3. Fetch the URL with `curl.exe` and confirm `<title>`, `canonical`, and
    `hreflang` are present in the **static** HTML (prerender output), not only
    after JavaScript runs.
@@ -201,7 +201,7 @@ The API reference exists in two places and both must change together:
 
 Whenever an endpoint, parameter, error code, or example model changes, update the
 console file, the landing data file, and the sample snippets. Then verify
-`https://www.gorouter.biz.id/docs` and `https://console.gorouter.biz.id/docs`.
+`https://gorouter.id/docs` and `https://console.gorouter.id/docs`.
 
 ## Email
 
@@ -275,7 +275,7 @@ and confirm `SPF: pass`, `DKIM: pass` with `d=gorouter.biz.id`, and `DMARC: pass
   does not affect the app URL or the custom domain. Ticket `#TKT-2772` is
   answered, nothing pending.
 - **Site URL lives in the admin.** Settings → Umum → URL web (currently
-  `https://console.gorouter.biz.id`) drives the Google redirect and the webhook
+  `https://console.gorouter.id`) drives the Google redirect and the webhook
   base; an empty value falls back to `http://localhost:3000`.
 - **Google sign-in returns to the console.** `site_url` points there, so use
   email + password + 2FA for admin work.

@@ -1,7 +1,7 @@
 # GoRouter console (fork)
 
-Fork of `ariaseta/sumorouter-fe` used for `console.gorouter.biz.id`. The public
-model catalog follows the landing page (`www.gorouter.biz.id/models`): same
+Fork of `ariaseta/sumorouter-fe` used for `console.gorouter.id`. The public
+model catalog follows the landing page (`gorouter.id/models`): same
 orange accent, filter card, provider logos, and table layout.
 
 The admin console is **not** part of this repository. Admin stays at
@@ -34,27 +34,24 @@ triage — live in [`RUNBOOK.md`](./RUNBOOK.md).
 
 ## Custom domain
 
-`console.gorouter.biz.id` needs a DNS record at the domain's nameservers
+`console.gorouter.id` needs a DNS record at the domain's nameservers
 (`ns1.sumopod.com` / `ns2.sumopod.com`), not Cloudflare:
 
 ```
 console  CNAME  gorouter-console.pages.dev
 ```
 
-Then add `console.gorouter.biz.id` under the Pages project's Custom domains.
+Then add `console.gorouter.id` under the Pages project's Custom domains.
+`functions/_middleware.js` 301-redirects the legacy `console.gorouter.biz.id` host to `console.gorouter.id`.
 
-## Backend settings (blocked on Sumopod)
+## Backend settings
 
-Until these point at the new host, Google sign-in, email verification/reset
-links, and payment returns still go to `gorouter.biz.id`:
-
-- `PUBLIC_URL=https://console.gorouter.biz.id`
-- `CORS_ORIGIN` includes both apex and console during the transition
-- Google OAuth redirect and payment return URLs
-- Turnstile allowed domains include `console.gorouter.biz.id`
-
-Email + password login, API keys, usage, billing views, and the playground work
-through the proxy without those changes.
+- Site URL lives in the admin under **Settings ? Umum ? URL web**
+  (`https://console.gorouter.id`). It drives the Google redirect and email links.
+- Google OAuth client `GoRouter` has JavaScript origin and redirect URI for
+  `console.gorouter.id` (legacy console URI kept during transition).
+- Payment return URLs and webhook URL point at `console.gorouter.id`.
+- Turnstile is not enabled.
 
 ## Rollback
 
@@ -77,8 +74,8 @@ auth or payment flow breaks. The console can stay up as a catalog preview.
 The gateway sends customers back to the console after a top-up. Two layers:
 
 1. Sumopod Managed Payment -> GoRuter project -> Settings -> Redirect URLs:
-   - Success: `https://console.gorouter.biz.id/billing?status=success`
-   - Cancel: `https://console.gorouter.biz.id/billing?status=cancel`
+   - Success: `https://console.gorouter.id/billing?status=success`
+   - Cancel: `https://console.gorouter.id/billing?status=cancel`
 2. If the backend returns to `/quickstart` instead, Quick Start stores the
    pending order in `localStorage` before opening the gateway, polls
    `/api/billing/topups`, then redirects to Billing with the success banner.
@@ -98,11 +95,11 @@ must stay untouched.
 - The failed Worker named `gorouter-console` was deleted; only the Pages
   project remains.
 - Sumopod payment webhook points at
-  `https://gorouter.biz.id/api/webhooks/sumopod/live` (apex, direct to the
+  `https://console.gorouter.id/api/webhooks/sumopod/live` (apex, direct to the
   backend). The GoRouter admin may display the console URL; both reach the same
   backend and payments credit normally.
 - Site URL lives in the GoRouter admin under **Settings → Umum → URL web**
-  (currently `https://console.gorouter.biz.id`). It drives the Google redirect and
+  (currently `https://console.gorouter.id`). It drives the Google redirect and
   the webhook base; leaving it empty falls back to `http://localhost:3000`.
 - Sumopod's app **Public URL** field is a WhatsApp group link by design and cannot
   be changed from the dashboard. It is unrelated to the app URL and custom domain
