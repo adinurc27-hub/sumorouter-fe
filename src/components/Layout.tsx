@@ -336,8 +336,8 @@ const NAV: { label: MessageKey | null; items: NavItem[] }[] = [
     items: [
       { to: '/billing', label: 'nav.billing', icon: CreditCardIcon },
       { to: '/preferences', label: 'nav.preferences', icon: GearSixIcon },
-      { to: '/settings', label: 'nav.account', icon: UserCircleIcon },
-      { to: '/announcements', label: 'nav.announcements', icon: MegaphoneIcon },
+      { to: '/settings', label: 'nav.account', icon: UserCircleIcon, hidden: true },
+      { to: '/announcements', label: 'nav.announcements', icon: MegaphoneIcon, hidden: true },
       { to: '/affiliate', label: 'nav.affiliate', icon: HandshakeIcon, affiliate: true },
       { to: '/support', label: 'nav.support', icon: LifebuoyIcon, support: true },
     ],
@@ -500,6 +500,7 @@ function AppHeader() {
           <span className="font-mono">{formatBalance(me?.balance_nano ?? 0)}</span>
         </LinkButton>
         )}
+        <ThemeToggle />
         <NotificationBell />
         <UserMenu />
       </div>
