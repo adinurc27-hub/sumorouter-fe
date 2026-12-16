@@ -1,9 +1,10 @@
+import { nameOf } from '../lib/displayName'
 import { Badge, Banner, Button, Dialog, Empty, Input, LayerCard, LinkButton, Pagination, Table, Tabs, Text } from '@cloudflare/kumo'
 import { ArrowSquareOutIcon, CheckCircleIcon, ClockIcon, DownloadSimpleIcon, PlusIcon, ProhibitIcon, QrCodeIcon, ReceiptIcon, WalletIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { DIALOG_FIT, ErrorBanner, PageHeader, Panel, StatusBadge, useToast } from '../components/ui'
+import { ConfirmButton, DIALOG_FIT, ErrorBanner, PageHeader, Panel, StatusBadge, useToast } from '../components/ui'
 import { LowBalanceAlertButton } from '../components/LowBalanceAlert'
 import { RedeemDialog } from '../components/RedeemDialog'
 import { PaymentMethodPicker } from '../components/PaymentMethodPicker'
@@ -272,7 +273,7 @@ function useInvoice() {
   const brand = useBranding()
   const open = (d: Omit<InvoiceData, 'billedTo' | 'seller'>) => {
     const html = invoiceHtml(
-      { ...d, billedTo: { name: me?.name ?? '', email: me?.email ?? '' }, seller: { name: brand.site_name, url: brand.site_url } },
+      { ...d, billedTo: { name: nameOf(me), email: me?.email ?? '' }, seller: { name: brand.site_name, url: brand.site_url } },
       {
         title: t('invoice.title'),
         number: t('invoice.number'),
@@ -390,17 +391,18 @@ export default function Credits() {
     onError: toast.error,
   })
   const cancelButton = (orderId: string) => (
-    <Button
+    <ConfirmButton
       size="sm"
       variant="ghost"
       icon={<XIcon />}
       loading={cancel.isPending && cancel.variables === orderId}
-      onClick={() => {
-        if (window.confirm(t('credits.cancelConfirm'))) cancel.mutate(orderId)
-      }}
+      title={t('credits.cancelTitle')}
+      description={t('credits.cancelConfirm')}
+      confirmLabel={t('credits.cancelPayment')}
+      onConfirm={() => cancel.mutate(orderId)}
     >
       {t('credits.cancel')}
-    </Button>
+    </ConfirmButton>
   )
 
   return (
@@ -513,7 +515,11 @@ export default function Credits() {
                     <Table.Cell><Text variant="secondary" size="sm">{formatDate(x.created_at)}</Text></Table.Cell>
                     <Table.Cell className="max-w-56">
                       <OrderPurpose kind={x.kind} packageName={x.package_name} />
-                      {x.method && <span className="block text-xs text-kumo-subtle">{t(`method.${x.method}` as MessageKey)}</span>}
+                      {x.method && (
+                        <div className="mt-1">
+                          <Badge variant="outline">{t(`method.${x.method}` as MessageKey)}</Badge>
+                        </div>
+                      )}
                     </Table.Cell>
                     <Table.Cell>{formatPaid(x)}</Table.Cell>
                     <Table.Cell>
@@ -545,7 +551,7 @@ export default function Credits() {
             </Table>
           )}
           {data && data.total > TOPUPS_PER_PAGE && (
-            <div className="flex justify-center border-t border-kumo-hairline px-4 py-2.5 sm:justify-end">
+            <div className="flex justify-center border-t border-kumo-hairline px-5 py-3 sm:justify-end">
               <Pagination page={page} setPage={setPage} perPage={TOPUPS_PER_PAGE} totalCount={data.total} />
             </div>
           )}
@@ -623,7 +629,7 @@ function Transactions() {
         </Table>
       )}
       {data && data.total > TX_PER_PAGE && (
-        <div className="flex justify-center border-t border-kumo-hairline px-4 py-2.5 sm:justify-end">
+        <div className="flex justify-center border-t border-kumo-hairline px-5 py-3 sm:justify-end">
           <Pagination page={page} setPage={setPage} perPage={TX_PER_PAGE} totalCount={data.total} />
         </div>
       )}

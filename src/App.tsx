@@ -10,7 +10,7 @@ import { AuthCallback, Login, Register } from './pages/Auth'
 // Every other page is its own chunk, loaded on first visit: a user never
 // downloads the pages or the chart library they don't open. The sign-in
 // pages above stay in the main bundle, as the first screen of a signed-out visit.
-const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Announcements = lazy(() => import('./pages/Announcements'))
 const Affiliate = lazy(() => import('./pages/Affiliate'))
 const Settings = lazy(() => import('./pages/Settings'))
 const Support = lazy(() => import('./pages/Support'))
@@ -21,6 +21,8 @@ const Packages = lazy(() => import('./pages/Packages'))
 const Keys = lazy(() => import('./pages/Keys'))
 const Models = lazy(() => import('./pages/Models'))
 const FreeTokens = lazy(() => import('./pages/FreeTokens'))
+const Home = lazy(() => import('./pages/Home'))
+const Preferences = lazy(() => import('./pages/Preferences'))
 const QuickStart = lazy(() => import('./pages/QuickStart'))
 const Integrations = lazy(() => import('./pages/Integrations'))
 const Usage = lazy(() => import('./pages/Usage'))
@@ -74,8 +76,9 @@ export default function App() {
         <Route path="accept-invite" element={<AcceptInvite />} />
       </Route>
       <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
-        <Route path="dashboard" element={<Dashboard />} />
+        <Route path="dashboard" element={<Home />} />
         <Route path="home" element={<Navigate to="/dashboard" replace />} />
+        <Route path="preferences" element={<Preferences />} />
         <Route path="keys" element={<Keys />} />
         <Route path="billing" element={<Credits />} />
         <Route path="packages" element={<Packages />} />
@@ -89,6 +92,7 @@ export default function App() {
         <Route path="models" element={<Models />} />
         <Route path="affiliate" element={<Affiliate />} />
         <Route path="settings" element={<Settings />} />
+        <Route path="announcements" element={<Announcements />} />
         <Route path="support" element={<Support />} />
         <Route path="support/tickets/:id" element={<SupportTicket />} />
         <Route path="docs" element={<ApiDocs />} />

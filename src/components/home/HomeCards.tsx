@@ -23,12 +23,11 @@ import { useI18n, type MessageKey } from '../../i18n'
 import { api, type FreeAllowance, type KeyPage, type LogPage, type PackagesView, type UsageSummary } from '../../lib/api'
 import { useAuth } from '../../lib/auth'
 import { formatBalance, formatCompact, formatMoney, formatNumber, formatRelative, formatUsd } from '../../lib/format'
+import type { CardSize, HomeCard } from '../../lib/homeLayout'
 import { useApiBase } from '../CodeSample'
 import { RedeemDialog } from '../RedeemDialog'
 import { Panel, StatCard, useToast } from '../ui'
 import { useModels } from '../../pages/Models'
-
-export type CardSize = 'sm' | 'md' | 'lg'
 
 // ---------------------------------------------------------------- data shared by several cards
 
@@ -85,7 +84,7 @@ export interface SetupStep {
   to: string
 }
 
-/** The first-run checklist. The dashboard leaves it out once every step is done. */
+/** The first-run checklist. Home leaves it out altogether once every step is done. */
 export function SetupCard({ steps }: { steps: SetupStep[] }) {
   const { t } = useI18n()
   const done = steps.filter((s) => s.done).length
@@ -296,7 +295,7 @@ function samples(base: string, model: string): Record<Lang, string> {
 }
 
 /** A copy button that confirms with a tick and a toast. */
-function CopyButton({ text, label }: { text: string; label: string }) {
+function CopyButton({ text, label, size = 'sm' }: { text: string; label: string; size?: 'sm' | 'xs' }) {
   const { t } = useI18n()
   const toast = useToast()
   const [done, setDone] = useState(false)
@@ -310,7 +309,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       toast.error,
     )
   return (
-    <Button type="button" size="sm" variant="secondary" icon={done ? <CheckIcon /> : <CopyIcon />} aria-label={label} title={label} onClick={copy}>
+    <Button type="button" size={size === 'xs' ? 'sm' : 'sm'} variant="secondary" icon={done ? <CheckIcon /> : <CopyIcon />} aria-label={label} title={label} onClick={copy}>
       {t(done ? 'home.api.copied' : 'home.api.copy')}
     </Button>
   )
@@ -531,7 +530,7 @@ function PackageSection({ active, picks, titled }: { active: OwnedPackage[]; pic
 
 /**
  * One panel for what saves money: free token quota (and the redeem box), then either the packages the user already
- * holds or, when there are none, the cheapest packages on offer.
+ * holds or, when there are none, the cheapest packages on offer. (The split mode shows the two as separate cards.)
  */
 export function OffersCard({ size }: { size: CardSize }) {
   const { t } = useI18n()
@@ -548,4 +547,56 @@ export function OffersCard({ size }: { size: CardSize }) {
       </div>
     </Panel>
   )
+}
+
+/** Split mode: the free token quota on its own. */
+export function FreeTokensCard() {
+  const { t } = useI18n()
+  const { free, freeItems } = useOffers()
+  return (
+    <Panel
+      title={<span className="inline-flex items-center gap-2"><GiftIcon size={18} />{t('home.free.title')}</span>}
+      actions={freeItems.length > 0 ? <LinkButton href="/free-tokens" variant="ghost" size="sm">{t('home.free.viewAll')}</LinkButton> : undefined}
+    >
+      <FreeSection loading={free.isLoading} items={freeItems} titled={false} />
+    </Panel>
+  )
+}
+
+/** Split mode: the packages on their own. */
+export function PackagesCard() {
+  const { t } = useI18n()
+  const { active, picks } = useOffers()
+  const section = active.length > 0 || picks.length > 0 ? <PackageSection active={active} picks={picks} titled={false} /> : null
+  return (
+    <Panel title={<span className="inline-flex items-center gap-2"><PackageIcon size={18} />{t(active.length > 0 ? 'home.offers.active' : 'home.pkg.title')}</span>}>
+      {section ?? <Text variant="secondary" size="sm">{t('home.pkg.none')}</Text>}
+    </Panel>
+  )
+}
+
+/** Which card draws what. `steps` only matters for the checklist. */
+export function renderHomeCard(id: HomeCard, size: CardSize, steps: SetupStep[]): ReactNode {
+  switch (id) {
+    case 'setup':
+      return <SetupCard steps={steps} />
+    case 'balance':
+      return <BalanceCard />
+    case 'requests':
+      return <RequestsCard />
+    case 'keys':
+      return <KeysCard />
+    case 'usage':
+      return <UsageCard size={size} />
+    case 'activity':
+      return <ActivityCard size={size} />
+    case 'api':
+      return <ApiCard size={size} />
+    case 'offers':
+      return <OffersCard size={size} />
+    case 'free':
+      return <FreeTokensCard />
+    case 'packages':
+      return <PackagesCard />
+  }
 }

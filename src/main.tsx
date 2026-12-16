@@ -10,8 +10,10 @@ import { RouterLink } from './components/RouterLink.tsx'
 import './index.css'
 import { I18nProvider } from './i18n/index.tsx'
 import { AuthProvider } from './lib/auth.tsx'
+import { BackendGate, backendQueryCache, CrashBoundary } from './lib/backendStatus.tsx'
 
 const queryClient = new QueryClient({
+  queryCache: backendQueryCache,
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },
 })
 
@@ -31,7 +33,11 @@ createRoot(document.getElementById('root')!).render(
                     engine="javascript"
                     languages={['tsx', 'typescript', 'javascript', 'bash', 'python', 'json', 'yaml', 'toml', 'hcl']}
                   >
-                    <App />
+                    <CrashBoundary>
+                      <BackendGate>
+                        <App />
+                      </BackendGate>
+                    </CrashBoundary>
                   </ShikiProvider>
                 </AuthProvider>
               </I18nProvider>

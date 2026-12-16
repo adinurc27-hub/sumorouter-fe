@@ -123,3 +123,7 @@ body {
 [data-mode='dark'] img[src='/logos/reka.svg'] {
   filter: invert(1) brightness(1.8);
 }
+
+/* Tables sit edge to edge in their card, so the first and last columns get extra room at the card's edges. */
+.tbl-edge table tr > :first-child { padding-left: 1.25rem; }
+.tbl-edge table tr > :last-child { padding-right: 1.25rem; }
