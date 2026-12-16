@@ -10,6 +10,7 @@ import { AuthCallback, Login, Register } from './pages/Auth'
 // Every other page is its own chunk, loaded on first visit: a user never
 // downloads the pages or the chart library they don't open. The sign-in
 // pages above stay in the main bundle, as the first screen of a signed-out visit.
+const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Affiliate = lazy(() => import('./pages/Affiliate'))
 const Settings = lazy(() => import('./pages/Settings'))
 const Support = lazy(() => import('./pages/Support'))
@@ -45,7 +46,7 @@ function FullPageLoader() {
 function RootRedirect() {
   const { me, loading } = useAuth()
   if (loading) return <FullPageLoader />
-  return <Navigate to={me ? '/quickstart' : '/login'} replace />
+  return <Navigate to={me ? '/dashboard' : '/login'} replace />
 }
 
 /** Login and register are for signed-out visitors only. */
@@ -53,7 +54,7 @@ function GuestOnly({ children }: { children: ReactNode }) {
   const { me, loading } = useAuth()
   const location = useLocation()
   if (loading) return <FullPageLoader />
-  if (me) return <Navigate to={(location.state as { from?: string } | null)?.from ?? '/quickstart'} replace />
+  if (me) return <Navigate to={(location.state as { from?: string } | null)?.from ?? '/dashboard'} replace />
   return children
 }
 
@@ -73,7 +74,8 @@ export default function App() {
         <Route path="accept-invite" element={<AcceptInvite />} />
       </Route>
       <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
-        <Route path="dashboard" element={<Navigate to="/quickstart" replace />} />
+        <Route path="dashboard" element={<Dashboard />} />
+        <Route path="home" element={<Navigate to="/dashboard" replace />} />
         <Route path="keys" element={<Keys />} />
         <Route path="billing" element={<Credits />} />
         <Route path="packages" element={<Packages />} />

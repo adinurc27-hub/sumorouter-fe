@@ -2,6 +2,7 @@ import { Breadcrumbs, Button, DropdownMenu, LinkButton, Loader, Sidebar, useSide
 import {
   PuzzlePieceIcon,
   HandshakeIcon,
+  HouseSimpleIcon,
   LifebuoyIcon,
   PackageIcon,
   GiftIcon,
@@ -187,6 +188,7 @@ const NAV: { label: MessageKey; items: NavItem[] }[] = [
   {
     label: 'nav.group.overview',
     items: [
+      { to: '/dashboard', label: 'nav.dashboard', icon: HouseSimpleIcon },
       { to: '/quickstart', label: 'nav.quickstart', icon: RocketLaunchIcon },
       { to: '/integrations', label: 'nav.integrations', icon: PuzzlePieceIcon },
       { to: '/usage', label: 'nav.usage', icon: ChartLineUpIcon },
@@ -220,7 +222,7 @@ const isActive = (pathname: string, to: string) => pathname === to || pathname.s
 function SidebarBrand() {
   const { state, isMobile } = useSidebar()
   return (
-    <Link to="/quickstart" className="flex items-center">
+    <Link to="/dashboard" className="flex items-center">
       <Logo compact={state === 'collapsed' && !isMobile} />
     </Link>
   )
@@ -251,7 +253,7 @@ function AppHeader() {
       {isMobile && (
         <Button variant="ghost" shape="square" size="sm" icon={<ListIcon />} aria-label={t('nav.openMenu')} onClick={toggleSidebar} />
       )}
-      {isMobile && <Link to="/quickstart"><Logo compact /></Link>}
+      {isMobile && <Link to="/dashboard"><Logo compact /></Link>}
       {group && page && (
         <Breadcrumbs className="ml-1 hidden min-w-0 sm:flex">
           <Breadcrumbs.Link href={group.items[0].to}>{t(group.label)}</Breadcrumbs.Link>
