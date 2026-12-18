@@ -51,7 +51,12 @@ Then add `console.gorouter.id` under the Pages project's Custom domains.
 - Google OAuth client `GoRouter` has JavaScript origin and redirect URI for
   `console.gorouter.id` (legacy console URI kept during transition).
 - Payment return URLs and webhook URL point at `console.gorouter.id`.
-- Turnstile is not enabled.
+- Cloudflare Turnstile can be enabled from the admin under Settings → Auth:
+  fill in the Turnstile Site Key and Secret Key, then turn on the toggle and save.
+  The widget hostnames should include `console.gorouter.id` (plus `gorouter.id`
+  and `gorouter.biz.id` if the same keys are used there). The console CSP in
+  `public/_headers` already allows `https://challenges.cloudflare.com` for the
+  widget script, frame and API calls.
 
 ## Rollback
 
