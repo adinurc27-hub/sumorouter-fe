@@ -22,7 +22,7 @@ export interface Branding {
   terms_url: string
 }
 
-const DEFAULT_FAVICON = '/favicon.svg'
+const DEFAULT_FAVICON = '/favicon.png'
 
 /** Until /branding loads, use what nginx already rendered into <head>, so a custom brand never flashes the default. */
 function initialBranding(): Branding {
