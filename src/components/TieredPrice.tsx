@@ -1,6 +1,6 @@
 import { Popover } from '@cloudflare/kumo'
 import type { ReactNode } from 'react'
-import { MoonStarsIcon, SunIcon, TagIcon } from '@phosphor-icons/react'
+import { MoonStarsIcon, SunIcon } from '@phosphor-icons/react'
 import { useI18n } from '../i18n'
 import type { OffpeakSchedule } from '../lib/api'
 import { formatPricePerM } from '../lib/format'
@@ -25,12 +25,13 @@ function OffpeakHours({ schedule }: { schedule: OffpeakSchedule }) {
   )
 }
 
-/** Small pill marking a discounted price; the text is the admin's own label. */
+/** Small pill marking a discounted price; shows the admin's label as -X%. */
 export function DiscountTag({ label, className = '' }: { label: string; className?: string }) {
+  const match = label.match(/(\d+(?:[.,]\d+)?)\s*%/)
+  const text = match ? `-${match[1]}%` : label
   return (
-    <span className={`inline-flex shrink-0 items-center gap-0.5 rounded-full bg-rose-500/10 px-1.5 py-px font-sans text-[10px] font-semibold text-rose-600 dark:text-rose-400 ${className}`}>
-      <TagIcon weight="fill" size={10} />
-      {label}
+    <span className={`inline-flex shrink-0 items-center rounded-md bg-emerald-500/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 ${className}`}>
+      {text}
     </span>
   )
 }
