@@ -28,9 +28,9 @@ function OffpeakHours({ schedule }: { schedule: OffpeakSchedule }) {
 /** Small pill marking a discounted price; shows the admin's label as -X%. */
 export function DiscountTag({ label, className = '' }: { label: string; className?: string }) {
   const match = label.match(/(\d+(?:[.,]\d+)?)\s*%/)
-  const text = match ? `-${match[1]}%` : label
+  const text = match ? `${match[1]}% off` : label
   return (
-    <span className={`inline-flex shrink-0 items-center rounded-md bg-emerald-500/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 ${className}`}>
+    <span className={`inline-flex shrink-0 items-center rounded-md bg-emerald-500/10 px-1.5 py-0.5 font-sans text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 ${className}`}>
       {text}
     </span>
   )
