@@ -4,6 +4,7 @@ import { SlidersHorizontalIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnnouncementBox, useAnnouncements } from '../components/Announcements'
+import { FirstTopupPromoBanner } from '../components/FirstTopupPromo'
 import { HOME_CARD_META, SIZE_SPAN } from '../components/home/homeCardMeta'
 import { renderHomeCard, useFirstLog, useKeyCount, useLowBalance, type SetupStep } from '../components/home/HomeCards'
 import { MenuEditorDialog } from '../components/MenuEditor'
@@ -120,6 +121,8 @@ export default function Home() {
       )}
 
       <MenuShortcuts />
+
+      <FirstTopupPromoBanner />
 
       <AnnouncementStrip />
 

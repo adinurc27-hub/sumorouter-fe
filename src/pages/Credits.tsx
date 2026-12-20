@@ -7,6 +7,7 @@ import { useSearchParams } from 'react-router-dom'
 import { ConfirmButton, DIALOG_FIT, ErrorBanner, PageHeader, Panel, StatusBadge, useToast } from '../components/ui'
 import { LowBalanceAlertButton } from '../components/LowBalanceAlert'
 import { RedeemDialog } from '../components/RedeemDialog'
+import { FirstTopupPromoCard, FirstTopupPromoDialog, FirstTopupPromoPaidNote } from '../components/FirstTopupPromo'
 import { PaymentMethodPicker } from '../components/PaymentMethodPicker'
 import { amountField, billingMethods, defaultMethod, isLocalCurrency, methodKey, creditPerUnit, minorPerUnit, processingFee, topupLimits } from '../lib/payment'
 import { OrderPurpose } from '../components/OrderPurpose'
@@ -213,6 +214,7 @@ export function TopUpDialog({ cfg, nano, small, label }: {
                 ))}
               </div>
             </div>
+            <FirstTopupPromoDialog amountIdr={valid ? creditValue : 0} />
             <div className="rounded-lg bg-kumo-tint px-4 py-3">
               <div className="space-y-1.5">
                 {/* Paid and credited in the same currency: the amount goes in as it is, no rate to show. */}
@@ -426,9 +428,11 @@ export default function Credits() {
             <div>
               <div className="font-semibold">{t('credits.paidTitle')}</div>
               <div className="mt-0.5 text-xs leading-relaxed opacity-90">{t('credits.paidDesc')}</div>
+              <FirstTopupPromoPaidNote />
             </div>
           </div>
         )}
+        <FirstTopupPromoCard />
         <LayerCard className="overflow-hidden rounded-2xl border border-brand/20 bg-gradient-to-br from-brand-soft via-kumo-base to-kumo-base">
           <LayerCard.Primary className="flex flex-row flex-wrap items-center justify-between gap-4">
             <div className="space-y-1.5">
