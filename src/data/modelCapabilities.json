@@ -701,6 +701,16 @@
   ],
   "deepseek-v4.1-flash-1214": [
     "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "deepseek-v4.1-flash-1214-ultrafast": [
+    "image-input",
     "reasoning",
     "tool-use",
     "structured-output",
@@ -971,6 +981,11 @@
     "file-input",
     "context-128k"
   ],
+  "gemini-decision-2": [
+    "image-input",
+    "file-input",
+    "context-128k"
+  ],
   "gemini-nano-banana-3": [
     "image-input",
     "reasoning",
@@ -1122,6 +1137,7 @@
   "muse-ember-1.1": [
     "image-input",
     "file-input",
+    "video-input",
     "reasoning",
     "tool-use",
     "structured-output",
@@ -1137,6 +1153,10 @@
   "llama-3.1-8b": [
     "tool-use",
     "structured-output"
+  ],
+  "llama-3.2-3b-instruct": [
+    "tool-use",
+    "context-128k"
   ],
   "llama-3.3-70b": [
     "tool-use",
@@ -1318,6 +1338,14 @@
     "implicit-caching",
     "context-128k"
   ],
+  "minimax-m3-preview": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "web-search",
+    "context-128k"
+  ],
   "minimax-m4": [
     "image-input",
     "video-input",
@@ -1327,6 +1355,30 @@
     "implicit-caching",
     "context-128k",
     "context-1m"
+  ],
+  "mistral-5-flash": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "mistral-5-nano": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "pixtral-large-2502": [
+    "image-input",
+    "context-128k"
   ],
   "codestral": [
     "tool-use",
@@ -1394,9 +1446,13 @@
     "context-128k"
   ],
   "mistral-small-3.2-24b-instruct": [
+    "image-input",
     "tool-use",
     "structured-output",
     "context-128k"
+  ],
+  "voxtral-mini-3b-2507": [
+    "audio-input"
   ],
   "voxtral-small-24b-2507": [
     "audio-input"
@@ -1532,6 +1588,10 @@
     "tool-use",
     "structured-output",
     "implicit-caching",
+    "context-128k"
+  ],
+  "nemotron-3-nano-30b-a3b": [
+    "tool-use",
     "context-128k"
   ],
   "nemotron-3-super-120b-a12b": [
@@ -2021,6 +2081,16 @@
     "context-128k",
     "context-1m"
   ],
+  "gpt-6.1-terra-pro": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k",
+    "context-1m"
+  ],
   "gpt-6.2-astra": [
     "image-input",
     "file-input",
@@ -2042,6 +2112,16 @@
     "web-search",
     "implicit-caching",
     "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-6.2-astra-pro": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
     "context-128k",
     "context-1m"
   ],
@@ -2268,6 +2348,20 @@
     "structured-output",
     "web-search"
   ],
+  "arrow-2.5": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
+  "arrow-2.5-telos": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "implicit-caching",
+    "context-128k"
+  ],
   "arrow-2": [
     "image-input",
     "reasoning",
@@ -2305,6 +2399,7 @@
     "context-1m"
   ],
   "reka-edge": [
+    "image-input",
     "tool-use",
     "structured-output"
   ],
@@ -2593,6 +2688,9 @@
     "image-input"
   ],
   "jev-1.14.0": [
+    "image-input"
+  ],
+  "jev-1.16.0": [
     "image-input"
   ],
   "venice-uncensored-1.2": [
