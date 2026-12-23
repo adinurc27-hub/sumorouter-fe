@@ -249,9 +249,20 @@ field blank on save keeps the stored value.
 - `gorouter.biz.id` remains verified in Sumopod as a fallback. If a
   `gorouter.id` sender fails with `502`, temporarily revert the sender to
   `admin@gorouter.biz.id` until Sumopod fixes the domain.
-- Inbound mail is **not configured**: `gorouter.id` has no MX/mailbox yet.
-  `support@gorouter.id` appears on the landing/console as a contact address, but
-  receiving replies requires a Hostinger mailbox or external forwarder.
+- Inbound mail is active via **Hostinger Email Starter Business Email**
+  (order `68300322`, paid 2026-12-24 via QRIS, active until 2027-12-24).
+  Mailbox: `support@gorouter.id`; alias: `admin@gorouter.id` → same mailbox.
+  Password is stored DPAPI-encrypted at `$HOME\.gorouter\support-email.pw`.
+- Hostinger DNS setup auto-added MX (`mx1/mx2.hostinger.com`), Hostinger DKIM
+  CNAMEs (`hostingermail-a/b/c._domainkey`), autodiscover/autoconfig, and
+  overwrote the old SPF/DMARC records. Restored after setup:
+  - `@` TXT: `v=spf1 mx include:spf.kirim.email include:_spf.mail.hostinger.com ~all`
+  - `trx_ke._domainkey` TXT: Sumopod DKIM (outbound `admin@gorouter.id`)
+  - `@` TXT: `sumo-verification=…` and `google-site-verification=…`
+  - `_dmarc` TXT: `v=DMARC1; p=none; rua=mailto:adinurc27@gmail.com`
+  Do not let Hostinger's quick setup overwrite these without re-merging SPF/DKIM.
+- IMAP/SMTP: `imap.hostinger.com:993` / `smtp.hostinger.com:465` (SSL).
+  Tested send/receive to `support@gorouter.id` and alias `admin@gorouter.id`.
 - The old `gorouter.biz.id` records remain on Sumopod DNS for the fallback
   sender.
 
