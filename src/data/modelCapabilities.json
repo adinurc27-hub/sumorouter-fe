@@ -8,6 +8,23 @@
     "context-128k",
     "context-1m"
   ],
+  "abliteration-abliterated-model-large-flash-v2": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k",
+    "context-1m"
+  ],
+  "abliteration-abliterated-model-large-v2": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k",
+    "context-1m"
+  ],
   "aion-3.0": [
     "reasoning",
     "tool-use",
@@ -103,6 +120,11 @@
     "reasoning",
     "tool-use",
     "structured-output"
+  ],
+  "qwen3.5-122b-a10b": [
+    "image-input",
+    "reasoning",
+    "context-128k"
   ],
   "qwen3.5-27b": [
     "image-input",
@@ -699,9 +721,27 @@
     "context-128k",
     "context-1m"
   ],
+  "deepseek-v4.1-flash-1017-uncensored": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k",
+    "context-1m"
+  ],
   "deepseek-v4.1-flash-1214": [
     "image-input",
     "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "deepseek-v4.1-flash-1214-fast": [
+    "image-input",
     "reasoning",
     "tool-use",
     "structured-output",
@@ -724,6 +764,11 @@
     "tool-use",
     "structured-output",
     "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "deepseek-v4.1-flash-uncensored": [
+    "tool-use",
     "context-128k",
     "context-1m"
   ],
@@ -2001,6 +2046,16 @@
     "context-128k",
     "context-1m"
   ],
+  "gpt-5.6-sol-pro": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "context-128k",
+    "context-1m"
+  ],
   "gpt-5.6-terra-fast": [
     "image-input",
     "file-input",
@@ -2010,6 +2065,16 @@
     "web-search",
     "implicit-caching",
     "explicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "gpt-5.6-terra-pro": [
+    "image-input",
+    "file-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
     "context-128k",
     "context-1m"
   ],
@@ -2381,6 +2446,13 @@
     "tool-use",
     "structured-output",
     "context-128k"
+  ],
+  "beam-1.0-501b-a23b": [
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k",
+    "context-1m"
   ],
   "beam": [
     "reasoning",
@@ -2844,6 +2916,14 @@
     "tool-use",
     "structured-output",
     "implicit-caching",
+    "context-128k"
+  ],
+  "glm-4.6v": [
+    "image-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
     "context-128k"
   ],
   "glm-4.7": [
