@@ -273,6 +273,7 @@
   ],
   "qwen3.8-omni-flash": [
     "image-input",
+    "audio-input",
     "video-input",
     "reasoning",
     "tool-use",
@@ -310,6 +311,13 @@
     "tool-use",
     "structured-output",
     "implicit-caching",
+    "context-128k"
+  ],
+  "qwen3-vl-235b-a22b-thinking": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
     "context-128k"
   ],
   "qwen3-vl-30b-a3b-instruct": [
@@ -758,6 +766,14 @@
     "context-128k",
     "context-1m"
   ],
+  "deepseek-v4.1-flash-1214-uncensored": [
+    "image-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "context-128k",
+    "context-1m"
+  ],
   "deepseek-v4.1-flash-fast": [
     "image-input",
     "reasoning",
@@ -1031,6 +1047,18 @@
     "file-input",
     "context-128k"
   ],
+  "gemini-helium": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
+    "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
   "gemini-nano-banana-3": [
     "image-input",
     "reasoning",
@@ -1196,8 +1224,7 @@
     "context-128k"
   ],
   "llama-3.1-8b": [
-    "tool-use",
-    "structured-output"
+    "tool-use"
   ],
   "llama-3.2-3b-instruct": [
     "tool-use",
@@ -1230,6 +1257,17 @@
     "tool-use",
     "structured-output",
     "web-search",
+    "implicit-caching",
+    "context-128k",
+    "context-1m"
+  ],
+  "muse-glimmer-1.5": [
+    "image-input",
+    "file-input",
+    "video-input",
+    "reasoning",
+    "tool-use",
+    "structured-output",
     "implicit-caching",
     "context-128k",
     "context-1m"
@@ -1371,7 +1409,7 @@
   "minimax-m2.7": [
     "reasoning",
     "tool-use",
-    "implicit-caching",
+    "structured-output",
     "context-128k"
   ],
   "minimax-m3": [
@@ -1521,7 +1559,6 @@
     "reasoning",
     "tool-use",
     "structured-output",
-    "implicit-caching",
     "context-128k"
   ],
   "kimi-k2.6": [
@@ -2721,10 +2758,6 @@
   ],
   "inkling": [
     "image-input",
-    "file-input",
-    "reasoning",
-    "tool-use",
-    "structured-output",
     "context-128k",
     "context-1m"
   ],
